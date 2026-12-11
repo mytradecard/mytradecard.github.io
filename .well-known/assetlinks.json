@@ -1,1 +1,8 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"io.github.mytradecard.app","sha256_cert_fingerprints":["43:B2:94:0B:91:17:8C:23:EF:92:BC:D1:5C:D0:22:15:B3:BA:91:CA:F7:DD:75:64:22:AB:F0:4C:39:14:49:6F"]}}]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.mytradecard.app",
+        "sha256_cert_fingerprints": ["CA:CA:89:33:78:43:AF:EA:AC:52:97:FF:34:6C:44:26:C7:4E:70:27:F7:F3:8E:04:09:2C:E0:1C:A9:FC:C7:D5"]
+      }
+    }]
