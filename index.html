@@ -2,14 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0e0e10">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="app-icon-v2.png">
-<link rel="apple-touch-icon" href="app-icon-v2.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TradeCard">
 <script>(function(){document.documentElement.setAttribute('data-theme','dark');try{var t=localStorage.getItem('tjtheme'),h=document.documentElement,d;if(t==='dark'||t==='light')h.setAttribute('data-theme',t);d=t!=='light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0e0e10':'#f6f1e6')}catch(e){}})()</script>
-<title>My TradeCard</title>
+<title>Trading Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
@@ -1120,23 +1114,6 @@ nav .ind{--is:1!important;box-shadow:none;transition:transform .18s cubic-bezier
 nav button.on{transition:transform .12s,color .12s ease .05s}
 nav button::after{display:none}
 @media(prefers-reduced-motion:reduce){nav .ind,.acb,.acc.open .acb,.actg svg{transition:none}}
-
-/* ===== delete account ===== */
-.dzone{margin:0 0 18px;padding-top:16px;border-top:1px solid var(--bd)}.dzone p{margin:0 0 10px;font-size:13px}
-#delx{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#delx.on{display:flex}
-#delx .dc{width:100%;max-width:380px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:22px;padding:20px;box-shadow:var(--sh);animation:delin .26s cubic-bezier(.2,.8,.2,1)}
-@keyframes delin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-#delx h3{margin:0 0 8px;font:700 19px var(--serif);color:var(--r)}
-#delx p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--mu)}
-#delx label{display:block;margin:10px 0 6px;font-size:12px;font-weight:700;color:var(--mu)}
-#delx input{width:100%;height:46px;border-radius:12px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);padding:0 14px;font-size:16px}
-#delx .dem{min-height:18px;margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--r)}
-#delx .dbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-#delx button{height:48px;border-radius:14px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:700 15px var(--sans)}
-#delx button.dd{background:var(--r);border-color:var(--r);color:var(--bg)}
-#delx button:disabled{opacity:.45}
-@media(prefers-reduced-motion:reduce){#delx .dc{animation:none}}
 </style>
 <div id="authx"><div class="axab"><div class="axhd"><h1>My TradeCard</h1></div><div class="axw"><div class="ldx" role="status" aria-label="Loading"><i class="r1"></i><i class="r2"></i><b></b></div><span>Loading…</span></div></div></div>
 
@@ -1227,7 +1204,10 @@ setTimeout(finish,280)});
 
 <div class="sc"><div class="sh"><b>4</b>Setup</div>
 <label class="fl">Market condition</label><div class="seg" data-f="mkt" data-o="Trending|Range|Volatile"></div><input type="hidden" id="mkt">
-<label class="fl">Why am I taking this trade?</label><textarea id="setup" placeholder="Setup and rationale"></textarea></div>
+<label class="fl">Why am I taking this trade?</label><textarea id="setup" placeholder="Setup and rationale"></textarea>
+<label class="fl">Chart screenshot</label>
+<label class="up" id="upl"><input type="file" accept="image/*" id="file" onchange="pickImg(this)"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Add image</label><div id="prev"></div>
+<input id="shot" placeholder="…or paste a chart link (optional)" style="margin-top:10px" inputmode="url"></div>
 
 <div class="sc"><div class="sh"><b>5</b>Mindset</div>
 <label class="fl">Emotional state <span style="font-weight:500;opacity:.8">(select one or more)</span></label><div class="seg ch" data-f="mood" data-m="1" data-o="Calm|Focused|Anxious|Greedy|FOMO"></div><input type="hidden" id="mood">
@@ -1267,7 +1247,7 @@ var ST={cap:'',risk:1,cur:'$',runit:'%',base:'bal',resu:'R'};
 var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function load(){try{T=JSON.parse(localStorage.getItem(K))||[]}catch(e){T=[]}T.forEach(function(t){if(t){delete t.img;delete t.shot}})}
+function load(){try{T=JSON.parse(localStorage.getItem(K))||[]}catch(e){T=[]}}
 function persist(){try{localStorage.setItem(K,JSON.stringify(T));return true}catch(e){return false}}
 function stLoad(){try{var s=JSON.parse(localStorage.getItem('tjs'));if(s)ST=Object.assign(ST,s)}catch(e){}}
 function stSave(){try{localStorage.setItem('tjs',JSON.stringify(ST))}catch(e){}}
@@ -1362,11 +1342,12 @@ $('v3').innerHTML='<div class="hd"><div class="hl-row"><button class="back" oncl
 '<div class="dhero art '+c+'"><div class="tt"><div class="tn1" style="font-size:22px">'+esc(t.pair||'Untitled draft')+' · '+esc(t.dir||'')+'</div><span class="st1">'+st+'</span></div><div class="ts">'+[fD(t.date),esc(t.sess||''),esc(t.mkt||'')].filter(Boolean).join(' · ')+'</div><div class="pbig '+(r===null?'':cls(r))+'">'+big+(small?'<small>'+small+'</small>':'')+'</div></div>'+
 '<div class="sc"><div class="sh">Price levels</div><div class="bx3"><div class="bx"><span>Entry</span><b>'+v(t.entry)+'</b></div><div class="bx"><span>Stop loss</span><b>'+v(t.sl)+'</b></div><div class="bx"><span>Target</span><b>'+v(t.tp)+'</b></div></div><div style="margin-top:16px">'+rb+'</div><div class="rrl"><span>Risk 1R</span><span>R:R 1 : '+(x>0?r2(x):'—')+'</span></div></div>'+
 '<div class="sc"><div class="sh">Execution</div><div class="bx2"><div class="bx"><span>Risk</span><b>'+rk+'</b></div><div class="bx"><span>Confidence</span><b>'+(t.conf?esc(t.conf)+' / 5':'—')+'</b></div><div class="bx"><span>Rules</span><b class="'+(followed(t)?'pos':'neg')+'">'+(followed(t)?'Followed ✓':'Not followed ✗')+'</b></div><div class="bx"><span>Emotion</span><b>'+v(t.mood)+'</b></div></div></div>'+
-'<div class="sc art"><div class="sh">Notes</div>'+(notes||'<div class="mu" style="margin-top:10px">No notes added.</div>')+'</div>';
+'<div class="sc art"><div class="sh">Notes</div>'+(notes||'<div class="mu" style="margin-top:10px">No notes added.</div>')+'</div>'+
+'<div class="sc sp"><div class="sh">Chart screenshot</div>'+(t.img?'<img src="'+t.img+'" alt="Chart screenshot" onclick="zoom(this)">':'<div class="ns">No image added</div>')+(t.shot&&/^https?:\/\//i.test(t.shot)?'<a href="'+esc(t.shot)+'" target="_blank" rel="noopener">Open chart link ↗</a>':'')+'</div>';
 refreshDel()}
 function zoom(i){$('lbi').src=i.src;$('lb').style.display='flex'}
 /* ---------- form ---------- */
-var F=['date','pair','dir','sess','mkt','setup','entry','sl','tp','risk','runit','rrv','conf','mood','res','resu','mis','review','lesson'];
+var F=['date','pair','dir','sess','mkt','setup','entry','sl','tp','risk','runit','rrv','conf','mood','res','resu','mis','review','lesson','shot'];
 function buildSegs(){document.querySelectorAll('.seg').forEach(function(s){s.innerHTML=s.dataset.o.split('|').map(function(o){return '<button type="button" data-v="'+o+'">'+ico(s.dataset.f,o)+o+'</button>'}).join('')})}
 function segSync(){document.querySelectorAll('.seg').forEach(function(s){var f=s.dataset.f,v=$(f).value;[].forEach.call(s.children,function(b){var on=s.dataset.m?v.split(', ').indexOf(b.dataset.v)>=0:b.dataset.v==v;b.className=on?'on'+(f=='dir'?(v=='Long'?' g':' r'):''):''})})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.seg button');if(!b)return;var s=b.parentNode,h=$(s.dataset.f),v=b.dataset.v;if(s.dataset.m){var a=h.value?h.value.split(', '):[],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);h.value=a.join(', ')}else h.value=(s.dataset.t&&h.value==v)?'':v;segSync();spinBtn(b,s);if(s.dataset.f=='conf')rr()});
@@ -1374,7 +1355,9 @@ function unitSync(){$('runb').textContent=$('runit').value=='$'?ST.cur:'%';$('re
 function togU(id){var e=$(id);e.value=id=='runit'?(e.value=='$'?'%':'$'):(e.value=='$'?'R':'$');unitSync();rr()}
 
 function autoSess(){var h=new Date().getUTCHours();return h>=13&&h<22?'New York':h>=7&&h<13?'London':'Asia'}
-function showPrev(){}
+function showPrev(){$('prev').innerHTML=FIMG?'<div class="pv"><img src="'+FIMG+'" alt="Chart screenshot"><button type="button" onclick="clrImg()" aria-label="Remove image">×</button></div>':'';$('upl').style.display=FIMG?'none':'flex'}
+function clrImg(){FIMG='';showPrev()}
+function pickImg(inp){var f=inp.files&&inp.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);FIMG=c.toDataURL('image/jpeg',.72);showPrev()};im.onerror=function(){toast('Could not read this image')};im.src=fr.result};fr.readAsDataURL(f);inp.value=''}
 
 function edit(id){var t=T.find(function(x){return x.id==id});if(!t)return;resetForm();eid=id;
 F.forEach(function(f){var e=$(f),v=t[f];if(f=='runit'&&!v)v='%';if(f=='resu'&&!v)v='R';if(e.tagName=='SELECT'){e.value=v==null?'':v;if(e.selectedIndex<0)e.selectedIndex=0}else e.value=v==null?'':v});
@@ -1392,7 +1375,7 @@ function rh(){var h=$('reh'),res=parseFloat($('res').value);if(isNaN(res)){h.tex
 var a=fAmt(),g=ledger(),R,p;if($('resu').value=='$'){p=res;R=a>0?res/a:NaN}else{R=res;p=a>0?res*a:NaN}
 var parts=[];if(!isNaN(R))parts.push(rfmt(R));if(!isNaN(p)){parts.push(money(p));if(g.has)parts.push(pct(p/(ST.base=='bal'?g.eq:g.cap)*100))}
 var z=!isNaN(p)?p:R;h.className='mu '+cls(z);h.style.fontWeight=600;h.textContent=parts.length?'= '+parts.join(' · '):'Enter risk in '+ST.cur+' or add capital to convert.'}
-function collect(){var o={id:eid||Date.now()};F.forEach(function(f){o[f]=$(f).value});['r1','r2','r3'].forEach(function(i){o[i]=$(i).checked});o.rule=o.r1&&o.r2&&o.r3;return o}
+function collect(){var o={id:eid||Date.now()};F.forEach(function(f){o[f]=$(f).value});['r1','r2','r3'].forEach(function(i){o[i]=$(i).checked});o.rule=o.r1&&o.r2&&o.r3;o.img=FIMG;return o}
 
 /* ---------- statistics ---------- */
 
@@ -1403,7 +1386,7 @@ function collect(){var o={id:eid||Date.now()};F.forEach(function(f){o[f]=$(f).va
 /* ---------- backup ---------- */
 function acctCard(){var a=window.__acct||{};var o=!!window._acOpen;
 if(!a.email)return '<div class="sc acc'+(o?' open':'')+'"><button type="button" class="actg" aria-expanded="'+o+'" aria-controls="acb" onclick="acTog(this)"><span>Account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acb" id="acb"><div><p class="mu" style="margin:0 0 4px;font-weight:700">Not signed in</p><p class="mu" style="margin:0 0 14px">You are using the app without an account. Your trades stay on this device only and are not backed up. Log in or sign up to save them to your account.</p><div class="row2" style="margin-bottom:6px"><button type="button" class="btn" onclick="tjOpenAuth(\'in\')">Log in</button><button type="button" class="btn s" onclick="tjOpenAuth(\'up\')">Sign up</button></div></div></div></div>';
-return '<div class="sc acc'+(o?' open':'')+'"><button type="button" class="actg" aria-expanded="'+o+'" aria-controls="acb" onclick="acTog(this)"><span>Account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acb" id="acb"><div><p class="mu" style="margin:0 0 4px">Signed in as</p><p style="margin:0 0 6px;font-weight:700;word-break:break-all">'+esc(a.email)+'</p><p class="mu" id="acst" style="margin:0 0 12px">'+esc(a.status||'')+'</p><button class="btn s" onclick="tjLogout()">Log out</button><div class="dzone"><p class="mu">Permanently delete your account and all saved data.</p><button type="button" class="btn s d" onclick="tjDeleteAccount()">Delete account</button></div></div></div></div>'}
+return '<div class="sc acc'+(o?' open':'')+'"><button type="button" class="actg" aria-expanded="'+o+'" aria-controls="acb" onclick="acTog(this)"><span>Account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acb" id="acb"><div><p class="mu" style="margin:0 0 4px">Signed in as</p><p style="margin:0 0 6px;font-weight:700;word-break:break-all">'+esc(a.email)+'</p><p class="mu" id="acst" style="margin:0 0 12px">'+esc(a.status||'')+'</p><button class="btn s" onclick="tjLogout()">Log out</button></div></div></div>'}
 function acTog(b){var c=b.parentNode,o=c.classList.toggle('open');window._acOpen=o;b.setAttribute('aria-expanded',o);if(o)setTimeout(function(){if(window._acOpen)c.scrollIntoView({block:'nearest',behavior:'smooth'})},380)}
 function backupCard(){return acctCard()+'<details class=\"sc\"><summary>Backup &amp; restore</summary><p class=\"mu\" style=\"margin:0 0 10px\">Your data is saved to your account in the cloud. You can also export a copy to keep it safe.</p><textarea id="bk" placeholder="Backup appears here. To restore, paste it here and tap Restore."></textarea><div class="row2" style="margin-top:12px"><button class="btn s" onclick="bkOut()">Export</button><button class="btn s" onclick="bkIn()">Restore</button></div></details>'}
 function bkOut(){var e=$('bk');e.value=JSON.stringify({trades:T,settings:ST});e.focus();e.select();try{navigator.clipboard.writeText(e.value).then(function(){toast('Copied to clipboard')},function(){toast('Select all and copy')})}catch(x){toast('Select all and copy')}}
@@ -2178,7 +2161,7 @@ function readTrades(){try{var a=JSON.parse(ls('tj1'));return Array.isArray(a)?a:
 function readPrefs(){var o={};PREF_KEYS.forEach(function(k){var v=ls(k);if(v!=null)o[k]=v});return o}
 function cloudTrade(t){
   var c=JSON.parse(JSON.stringify(t));
-  delete c.img;delete c.shot;
+  if(JSON.stringify(c).length>900000&&c.img)c.img='';
   return c;
 }
 function qTrades(){if(!uid||!ready)return;clearTimeout(tTimer);tTimer=setTimeout(pushTrades,1000)}
@@ -2216,7 +2199,7 @@ async function pullAndMerge(){
   var tsnap=await S.getDocs(S.collection(db,'users',uid,'trades'));
   var psnap=await S.getDoc(S.doc(db,'users',uid,'meta','prefs'));
   var fromCache=tsnap.metadata.fromCache;
-  var cloud={},dirty={};tsnap.forEach(function(d){var o=d.data();if(o&&o.id!=null){if(o.img!==undefined||o.shot!==undefined)dirty[o.id]=1;cloud[o.id]=o}});
+  var cloud={};tsnap.forEach(function(d){var o=d.data();if(o&&o.id!=null)cloud[o.id]=o});
   var prev=ls('tjsyncuid');
   if(prev&&prev!==uid){wipeLocal();prev=null}
   var local=readTrades();
@@ -2232,7 +2215,6 @@ async function pullAndMerge(){
       else if((t._u||0)>(c._u||0))res[t.id]=t;
     });
   }
-  Object.keys(res).forEach(function(k){var o=res[k];if(o){delete o.img;delete o.shot}});
   var arr=Object.keys(res).map(function(k){return res[k]});
   arr.sort(function(a,b){return b.id-a.id});
   var changed=false;
@@ -2247,7 +2229,7 @@ async function pullAndMerge(){
   synced={};
   Object.keys(cloud).forEach(function(k){
     var t=res[k];
-    if(t===cloud[k]&&!dirty[k])synced[k]=baseJSON(cloud[k]);
+    if(t===cloud[k])synced[k]=baseJSON(cloud[k]);
   });
   if(!fromCache)lsSet('tjsyncuid',uid);
   return {changed:changed,needPrefs:needPrefs,fromCache:fromCache};
@@ -2304,76 +2286,6 @@ window.tjLogout=async function(){
   location.reload();
 };
 
-
-/* ---------- delete account ---------- */
-var dl=null,dBusy=false;
-function delClose(){if(dBusy||!dl)return;dl.classList.remove('on')}
-function derr(m){var e=$$('dele');if(e)e.textContent=m||''}
-function dset(b){['delp','delc','delno','delgo'].forEach(function(i){var e=$$(i);if(e)e.disabled=b});var g=$$('delgo');if(g)g.textContent=b?'Deleting…':'Delete forever'}
-async function delCloud(id){
-  var snap=await S.getDocs(S.collection(db,'users',id,'trades')),refs=[],i;
-  snap.forEach(function(d){refs.push(d.ref)});
-  for(i=0;i<refs.length;i+=400){var b=S.writeBatch(db);refs.slice(i,i+400).forEach(function(r){b.delete(r)});await b.commit()}
-  await S.deleteDoc(S.doc(db,'users',id,'meta','prefs'));
-}
-async function delRun(needPw){
-  if(dBusy)return;var u=auth&&auth.currentUser;if(!u)return;
-  var pw=needPw?($$('delp').value||''):'';
-  if(needPw&&!pw){derr('Enter your password.');return}
-  dBusy=true;dset(true);derr('');
-  var wasReady=ready;
-  try{
-    /* 1. confirm it is really the account owner */
-    if(needPw)await withTO(S.reauthenticateWithCredential(u,S.EmailAuthProvider.credential(u.email,pw)),20000);
-    else{
-      var cap=window.Capacitor,native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform());
-      if(native){
-        var NP=cap.Plugins&&cap.Plugins.FirebaseAuthentication;
-        if(!NP){var x=new Error('Google sign-in is not set up in the app yet.');x.code='x';throw x}
-        var r=await NP.signInWithGoogle();
-        await S.reauthenticateWithCredential(u,S.GoogleAuthProvider.credential(r.credential.idToken));
-      }else await withTO(S.reauthenticateWithPopup(u,new S.GoogleAuthProvider(),S.browserPopupRedirectResolver),120000);
-    }
-    /* 2. stop syncing so nothing is re-created after the delete */
-    ready=false;clearTimeout(tTimer);clearTimeout(pTimer);
-    /* 3. cloud data, then the account itself */
-    await withTO(delCloud(u.uid),60000);
-    await withTO(S.deleteUser(u),20000);
-    wipeLocal();
-    dl.querySelector('.dc').innerHTML='<h3 style="color:var(--tx)">Account deleted</h3><p style="margin:0">Your account and all your data have been removed.</p>';
-    setTimeout(function(){location.reload()},1500);
-  }catch(e){
-    ready=wasReady;dBusy=false;dset(false);
-    var m=friendly(e);
-    derr(m||'Cancelled. Nothing was deleted.');
-    var g=$$('delgo');if(g)g.disabled=true;delCheck(needPw);
-  }
-}
-function delCheck(needPw){
-  var g=$$('delgo'),c=$$('delc');if(!g||!c)return;
-  g.disabled=!(c.value.trim().toUpperCase()==='DELETE'&&(!needPw||($$('delp').value||'').length>0));
-}
-window.tjDeleteAccount=function(){
-  var u=auth&&auth.currentUser;
-  if(!u){if(typeof toast=='function')toast('Sign in first');return}
-  var needPw=(u.providerData||[]).some(function(p){return p.providerId=='password'});
-  if(!dl){dl=document.createElement('div');dl.id='delx';document.body.appendChild(dl);
-    dl.addEventListener('click',function(e){if(e.target===dl)delClose()});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')delClose()})}
-  dBusy=false;
-  dl.innerHTML='<div class="dc" role="dialog" aria-modal="true" aria-labelledby="delt"><h3 id="delt">Delete account?</h3>'
-   +'<p>This permanently deletes your account and all your trades and settings from the cloud and from this device. This cannot be undone.</p>'
-   +(needPw?'<label for="delp">Password</label><input id="delp" type="password" autocomplete="current-password" placeholder="Your password">':'<p style="margin:0">You will be asked to confirm with Google.</p>')
-   +'<label for="delc">Type DELETE to confirm</label><input id="delc" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="DELETE">'
-   +'<div class="dem" id="dele" role="alert"></div>'
-   +'<div class="dbt"><button type="button" id="delno">Cancel</button><button type="button" class="dd" id="delgo" disabled>Delete forever</button></div></div>';
-  dl.classList.add('on');
-  $$('delno').onclick=delClose;
-  $$('delc').oninput=function(){delCheck(needPw)};
-  if($$('delp'))$$('delp').oninput=function(){delCheck(needPw)};
-  $$('delgo').onclick=function(){delRun(needPw)};
-};
-
 /* ---------- hook the app's own save functions ---------- */
 function hook(){
   var p=window.persist;
@@ -2408,5 +2320,4 @@ function hook(){
   }
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body></html>
