@@ -1102,6 +1102,107 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-of
 @keyframes authspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#authx .axmark .cn{animation:none}#authx .sp,#authx .sp2{animation-duration:2s}}
 
+/* ===== role badge, UID, admin panel ===== */
+.acw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.acw>div:first-child{min-width:0;flex:1}
+.acw p{margin:0}
+.acw>div:first-child{container-type:inline-size}
+.acem{font-weight:700;margin-top:3px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px;font-size:15px;font-size:min(15px,calc(100cqi / (var(--n) * .62)))}
+.actags{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.rbdg,.vst{display:flex;align-items:center;gap:4px;height:26px;padding:0 8px;border-radius:13px;border:1px solid var(--bd);background:transparent;color:var(--mu);font:600 11px var(--sans);white-space:nowrap}
+.rbdg svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button.rbdg{color:var(--gold);border-color:var(--gold);cursor:pointer}
+.vst.ok{color:var(--g);border-color:var(--g)}.vst.no{color:var(--r);border-color:var(--r)}
+.acinfo{border:1px solid var(--bd);border-radius:14px;padding:0 14px;margin-bottom:14px}
+.acinfo div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;font-size:14px}
+.acinfo div+div{border-top:1px solid var(--bd)}
+.acinfo span{color:var(--mu)}.acinfo b{text-align:right}
+.acb .acbtn{display:block;width:100%;margin:0 0 10px}
+.acb .dzone{text-align:center;margin-top:8px}
+#lk{position:fixed;inset:0;z-index:99995;background:var(--bg);color:var(--tx);font-family:var(--sans);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;overflow-y:auto}
+#lk>div{width:100%;max-width:340px;text-align:center;margin:auto}
+#lk svg{width:56px;height:56px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#lk h2{margin:14px 0 8px}#lk p{color:var(--mu);font-size:14px;line-height:1.5;margin:0 0 16px;word-break:break-word}
+#lk input,#lk button{width:100%;height:50px;box-sizing:border-box;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px var(--sans);margin-bottom:10px;text-align:center}
+#lk #lkgo{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+#lk.ban{z-index:99996;display:block;padding:0;overflow-y:auto;color:#f4eddc;font-family:Inter,system-ui,sans-serif;background:radial-gradient(90% 40% at 50% 0,#4a1512,transparent 70%),#0e0e10}
+#lk.ban .bnx-wrap{display:flex;flex-direction:column;max-width:400px;min-height:100%;margin:0 auto;text-align:center;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(14px + env(safe-area-inset-bottom,0px))}
+#lk.ban svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
+#lk.ban .bnx-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+#lk.ban .bnx-top em{font:700 11px Inter,system-ui,sans-serif;color:#ff8a80;border:1px solid #ff8a80;background:#3a1613;border-radius:99px;padding:5px 11px}
+#lk.ban .bnx-ic{position:relative;width:108px;height:108px;flex:none;margin:24px auto 16px;display:grid;place-items:center}
+#lk.ban .bnx-ic i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,138,128,.45);animation:bnring 2.4s ease-out .7s infinite;opacity:0}
+#lk.ban .bnx-ic i+i{animation-delay:1.9s}
+#lk.ban .bnx-ic span{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#ff8a80,#b3261e);box-shadow:0 12px 34px rgba(255,90,80,.45);animation:bnpop .8s cubic-bezier(.2,1.5,.4,1) both,bnshake .5s ease .75s}
+#lk.ban .bnx-ic svg{width:40px;height:40px;stroke-width:2.2}
+#lk.ban h2{margin:0;color:#f4eddc;font:800 25px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.5px}
+#lk.ban .bnx-sub{font-size:13.5px;font-weight:500;color:#c4baa2;margin:8px auto 18px;max-width:290px}
+#lk.ban .bnx-card{border:1px solid #4a2521;background:#181210;border-radius:18px;padding:2px 16px;text-align:left}
+#lk.ban .bnx-card div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:13px;color:#a89e86}
+#lk.ban .bnx-card div+div{border-top:1px solid #32201d}
+#lk.ban .bnx-card b{color:#f4eddc;min-width:0;text-align:right;overflow-wrap:anywhere}#lk.ban .bnx-card b.red{color:#ff8a80}
+#lk.ban .bn2{display:flex;gap:11px;text-align:left;margin-top:12px;padding:12px 14px;border-radius:14px;background:#1d180f;border:1px solid #4a3b20;font-size:12.5px;color:#c4baa2}
+#lk.ban .bn2 svg{color:#f5b942}
+#lk.ban .bnx-foot{margin-top:auto;padding-top:18px}
+#lk.ban button{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:15px;font:800 15px Inter,system-ui,sans-serif;border:1px solid #3d311a;background:#15120d;color:#f4eddc}
+#lk.ban #bncontact{border-color:#ffe6ae;color:#1a1305;background:linear-gradient(180deg,#ffe29a,#d99f2c)}
+#lk.ban button:active{transform:scale(.97)}
+#lk.ban #bnhint{margin:0;font-size:12px;color:#a89e86}
+@keyframes bnpop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes bnshake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes bnring{0%{transform:scale(.72);opacity:1}100%{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){#lk.ban .bnx-ic i,#lk.ban .bnx-ic span{animation:none}}
+#adm,#bnm{--card:#14120e;--bg:#0e0c0a;--tx:#f6efdc;--mu:#948a73;--bd:#2e2818;--gold:#f5c35b;--g:#6fdc9c;--r:#f28d85}
+#adm{position:fixed;inset:0;z-index:99990;display:none;overflow-y:auto;background:radial-gradient(90% 32% at 50% 0,#2b200e,transparent),var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;text-align:left}
+#adm.on{display:block}#adm *{box-sizing:border-box}
+#adm .aw{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#adm button{font-family:inherit;color:inherit;background:none;border:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#adm button:active{transform:scale(.97)}#adm button:focus-visible,#adm input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#adm svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#adm .ah,#adm .tt,#adm .ab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#adm #admx{padding:8px 4px;font-size:15px;font-weight:800}
+#adm .only{display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;border:1px solid #5a2c28;background:#1f1210;color:#f0a190;font-size:12px;font-weight:700}
+#adm .tt{margin:22px 0 14px}#adm h2{margin:0 0 4px;font-size:26px;font-weight:800;color:var(--tx)}
+#adm .me{font-size:12.5px;color:var(--mu);overflow-wrap:anywhere}#adm .me:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--g)}
+#adm #admr{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid var(--bd);border-radius:12px;color:var(--mu)}
+#adm #admr.spin svg{animation:admspin .8s linear infinite}@keyframes admspin{to{transform:rotate(360deg)}}
+#adm .box{background:var(--card);border:1px solid var(--bd);border-radius:18px}
+#adm .st{display:flex;align-items:center;gap:16px;padding:14px}
+#adm .dn{position:relative;width:86px;height:86px;flex:none}#adm .dn svg{width:86px;height:86px;transform:rotate(-90deg);stroke-width:4;stroke-linecap:butt}
+#adm .dn div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}#adm .dn b{font-size:22px}#adm .dn small{font-size:10px;color:var(--mu)}
+#adm .lg{flex:1;min-width:0}#adm .lg button{display:flex;width:100%;align-items:center;gap:9px;padding:8px 0;font-size:13px;font-weight:700}
+#adm .lg button+button{border-top:1px solid #221e14}#adm .lg i{width:8px;height:8px;border-radius:50%}#adm .lg span{margin-left:auto;color:var(--mu);font-size:11px;font-weight:600}#adm .lg b{min-width:26px;text-align:right;font-size:14px}
+#adm .lg button.on{color:var(--gold)}
+#adm .sr{display:flex;align-items:center;gap:10px;margin:14px 0 10px;padding:0 16px;color:var(--mu)}
+#adm #admq{flex:1;min-width:0;height:48px;margin:0;padding:0;border:0;outline:0;background:none;color:var(--tx);font:500 14px Inter,system-ui,sans-serif}
+#adm .af{display:flex;gap:4px;padding:3px}#adm .af button{flex:1;height:34px;border-radius:13px;font-size:12.5px;font-weight:700;color:var(--mu);white-space:nowrap}
+#adm .af button.on{background:#2b2311;color:#ffd88a}
+#adm .lh{display:flex;justify-content:space-between;margin:16px 4px 8px;font-size:11px;font-weight:700;color:var(--mu)}
+#adm .au{margin-bottom:10px;overflow:hidden}#adm .au.open{border-color:#5e4a22}
+#adm .hd{display:flex;width:100%;align-items:center;gap:11px;padding:13px;text-align:left}
+#adm .av{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid;font-weight:800;color:var(--c);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+#adm .who{flex:1;min-width:0}#adm .who b,#adm .who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#adm .who b{font-size:13.5px}#adm .who small{font-size:11px;color:var(--mu);margin-top:2px}
+#adm .pl{padding:4px 8px;border-radius:8px;font-size:10.5px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+#adm .hd>svg{color:var(--mu);transition:transform .2s}#adm .open .hd>svg{transform:rotate(90deg)}
+#adm .bdy{border-top:1px solid var(--bd);padding:2px 13px 13px}
+#adm .kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #221e14;font-size:12.5px;color:var(--mu)}#adm .kv b{color:var(--tx);text-align:right}
+#adm .ct{display:flex;align-items:center;gap:8px;margin:13px 0 9px;font-size:12px;font-weight:700}#adm .ct svg{width:15px;height:15px}
+#adm .cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#adm .cg button{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding:10px 11px;text-align:left;border:1px solid #3a2f17;border-radius:12px;background:var(--bg)}
+#adm .cg b{font-size:13px}#adm .cg em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}#adm .cg small{grid-column:1/-1;font:700 12px ui-monospace,monospace;color:var(--tx);overflow-wrap:anywhere;user-select:all}
+#adm .ab{margin-top:12px;padding:11px 12px;border:1px solid #4a2521;border-radius:14px;background:#1c110f}#adm .ab b{display:block;font-size:13px;color:var(--r)}#adm .ab small{font-size:11px;color:var(--mu)}
+#adm .ab button{height:38px;flex:none;padding:0 18px;border-radius:10px;background:#a8443b;color:#fff;font-weight:800;font-size:13px}#adm .ab button.un{background:#1f6b45}
+#adm .msg{padding:22px;text-align:center;color:var(--mu);font-size:13px}#adm .msg button{display:block;margin:12px auto 0;padding:9px 20px;border:1px solid var(--gold);border-radius:10px;color:var(--gold);font-weight:700}
+#adm .ft{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:#6f6753}#adm .ft svg{width:14px;height:14px}
+@media(prefers-reduced-motion:reduce){#adm *{animation:none!important;transition:none!important}}
+#bnm{position:fixed;inset:0;z-index:99994;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:var(--sans)}
+#bnm>div{width:100%;max-width:340px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:20px}
+#bnm h3{margin:0 0 8px}#bnm p{margin:0 0 12px;color:var(--mu);font-size:14px;line-height:1.5;word-break:break-word}
+#bnm input,#bnm button{box-sizing:border-box;height:46px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:700 14px var(--sans)}
+#bnm input{width:100%;padding:0 14px;margin-bottom:12px}
+#bnm .row{display:flex;gap:8px}#bnm button{flex:1}
+#bnm #bnok{background:var(--r);border-color:var(--r);color:#fff}#bnm #bnok.un{background:var(--g);border-color:var(--g)}#bnm #bnok:disabled{opacity:.4}
+#trb{display:block;width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 13px var(--sans)}
 /* v42: smooth nav slide + account shutter */
 nav .ind{transform:translate3d(var(--ix,18px),var(--iy,10px),0) scale(var(--is));transition:transform .34s cubic-bezier(.25,.8,.25,1)}
 nav button.on{transition:transform .15s,color .18s ease .1s}
@@ -1137,6 +1238,165 @@ nav button::after{display:none}
 #delx button.dd{background:var(--r);border-color:var(--r);color:var(--bg)}
 #delx button:disabled{opacity:.45}
 @media(prefers-reduced-motion:reduce){#delx .dc{animation:none}}
+
+/* account settings + slide to unlock */
+.acw .acid{flex:1;min-width:0}
+.acb .actags{margin:12px 0}
+.setb{flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:var(--soft);color:var(--gold);display:grid;place-items:center;cursor:pointer}
+.setb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s ease}
+.setb.on{border-color:var(--gold)}.setb.on svg{transform:rotate(90deg)}
+.setm{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
+.setm>div{overflow:hidden;min-height:0}
+.setm.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease}
+.setbox{margin:10px 0 2px;border:1px solid var(--bd);border-radius:16px;background:var(--soft);overflow:hidden}
+.setbox button{display:flex;width:100%;align-items:center;gap:13px;padding:13px 15px;border:0;background:none;color:var(--tx);font:700 15px var(--sans);text-align:left;cursor:pointer}
+.setbox button+button{border-top:1px solid var(--bd)}
+.setbox button:active{background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.setbox svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.setbox small{display:block;margin-top:2px;font-weight:500;font-size:12px;color:var(--mu)}
+.setbox .del{color:var(--r)}
+.sld{--x:0px;--p:0;position:relative;height:56px;margin:0 0 18px;border-radius:17px;border:1px solid var(--bd);background:var(--soft);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.sld span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 12px 0 58px;font:700 14px var(--sans);color:var(--mu);opacity:calc(1 - var(--p)*1.4);pointer-events:none}
+.sldf{position:absolute;left:0;top:0;bottom:0;width:calc(var(--x) + 54px);background:color-mix(in srgb,var(--gold) 22%,transparent);opacity:var(--p)}
+.sldk{position:absolute;left:4px;top:4px;width:46px;height:46px;padding:0;border:0;border-radius:13px;background:var(--ac);color:var(--onac);display:grid;place-items:center;transform:translateX(var(--x));transition:transform .25s ease;touch-action:none;cursor:grab}
+.sldk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sld.drag .sldk{transition:none;cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.setm,.setm.on,.setb svg,.sldk{transition:none}}
+
+/* lock + access code screens */
+html:has(#lk),html:has(#lk) body{overflow:hidden;overscroll-behavior:none}
+#lk,#lk.lk2{overscroll-behavior:none}
+#lk.lk2{--tx:#f4eddc;--mu:#a69c86;--r:#ff8a80;--g:#3fd17f;--a:#f5b942;display:block;padding:0;color:var(--tx);background:radial-gradient(90% 45% at 50% 0,#3a2a0c,transparent 70%),repeating-radial-gradient(circle at 110% 105%,transparent 0 30px,rgba(245,185,66,.05) 30px 31px),#0e0e10;overflow-y:auto;animation:lkin .3s ease}
+#lk.lk2 .lkw{display:flex;flex-direction:column;width:100%;max-width:400px;min-height:100%;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(18px + env(safe-area-inset-bottom,0px));text-align:center}
+#lk.lk2 svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
+#lk.lk2 button{width:auto;height:auto;margin:0;cursor:pointer;font-family:var(--sans)}
+#lk.lk2 button:focus-visible{outline:2px solid #ffd57a;outline-offset:2px}
+#lk.lk2 .lktop{display:flex;justify-content:space-between;align-items:center;min-height:36px;font-weight:800;font-size:15px}
+#lk.lk2 .lkback{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--tx);font-weight:800;font-size:15px;padding:6px 0}
+#lk.lk2 .lktag{display:flex;gap:6px;align-items:center;margin-left:auto;font-size:12px;padding:6px 11px;border-radius:99px;border:1px solid var(--a);color:var(--a);background:rgba(51,39,15,.6)}
+#lk.lk2 .lktag[hidden]{display:none}
+#lk.lk2 .lktag.red{border-color:var(--r);color:var(--r);background:rgba(58,22,19,.6)}
+#lk.lk2 .lkem{position:relative;flex:none;width:124px;height:124px;margin:auto;display:grid;place-items:center}
+#lk.lk2.hard .lkem{margin:14px auto 6px;zoom:.86}
+#lk.lk2 .lkem i{position:absolute;border-radius:50%}
+#lk.lk2 .tk{inset:-7px;background:repeating-conic-gradient(rgba(245,185,66,.45) 0 1deg,transparent 1deg 10deg);-webkit-mask:radial-gradient(closest-side,transparent 92%,#000 93%);mask:radial-gradient(closest-side,transparent 92%,#000 93%);animation:lkspin 40s linear infinite}
+#lk.lk2 .ar{inset:0;background:conic-gradient(rgba(245,185,66,0),rgba(245,185,66,.55),rgba(245,185,66,0) 40%);-webkit-mask:radial-gradient(closest-side,transparent 85%,#000 86%);mask:radial-gradient(closest-side,transparent 85%,#000 86%);animation:lkspin 3.6s linear infinite}
+#lk.lk2 .ds{inset:14px;border:1.5px dashed rgba(245,185,66,.4);animation:lkspin 18s linear infinite reverse}
+#lk.lk2 .or{inset:7px;animation:lkspin 7s linear infinite}
+#lk.lk2 .or:before,#lk.lk2 .or:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd57a;box-shadow:0 0 12px 3px rgba(245,185,66,.6)}
+#lk.lk2 .or:before{top:10px;right:12px}#lk.lk2 .or:after{bottom:12px;left:9px;width:5px;height:5px}
+#lk.lk2 .lkem b{position:relative;width:70px;height:70px;border-radius:23px;display:grid;place-items:center;color:#1a1305;border:1px solid #ffe6ae;background:linear-gradient(145deg,#ffd97f,#c98a1c);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -5px 12px rgba(122,77,0,.4),0 12px 36px rgba(245,185,66,.4);animation:lkfloat 3.2s ease-in-out infinite}
+#lk.lk2 .lkem b svg{width:37px;height:37px;stroke-width:2.1}
+#lk.lk2 .key b svg{animation:lkkey 3.2s ease-in-out infinite}
+#lk.lk2 .lock .shk{animation:lkshk 3.2s ease-in-out infinite}
+#lk.lk2 h2{font-size:24px;margin:12px 0 0;color:var(--tx);letter-spacing:-.3px}
+#lk.lk2 .lksub{margin:8px auto 0;max-width:290px;font-size:14px;color:var(--mu)}
+#lk.lk2 .lkcard{margin-top:14px;padding:2px 16px;text-align:left;border:1px solid #645029;border-radius:20px;background:rgba(26,22,15,.93)}
+#lk.lk2 .lkrow{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:13.5px;color:var(--mu)}
+#lk.lk2 .lkrow+.lkrow{border-top:1px solid #3a2e1a}
+#lk.lk2 .lkrow svg{color:var(--a)}
+#lk.lk2 .lkrow b{margin-left:auto;min-width:0;color:var(--tx);text-align:right;overflow-wrap:anywhere}
+#lk.lk2 .lkrow b.bad{color:var(--r)}#lk.lk2 .lkrow b.ok{color:var(--g)}
+#lk.lk2 .lkmain{margin-top:auto;padding-top:14px}
+#lk.lk2 .lklab{display:flex;justify-content:space-between;margin:12px 2px 10px;font-size:13px;font-weight:600;color:var(--mu)}
+#lk.lk2 .lklab em{font-style:normal;color:var(--a)}
+#lk.lk2 .lktiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#lk.lk2 .lkt{position:relative;height:90px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;border:1px solid #4a3b20;background:linear-gradient(170deg,#241e12,#14110c);box-shadow:inset 0 1px 0 rgba(255,236,190,.08),0 6px 14px rgba(0,0,0,.45);color:var(--tx);transition:transform .18s,box-shadow .25s}
+#lk.lk2 .lkt:active{transform:scale(.95)}
+#lk.lk2 .lkt b{font-size:25px;line-height:1}#lk.lk2 .lkt span{font-size:11px;font-weight:500;color:var(--mu);margin-top:4px}#lk.lk2 .lkt small{font-size:10px;font-weight:500;color:#8a8068;margin-top:4px}
+#lk.lk2 .lkt.on{background:linear-gradient(165deg,#ffd97f,#dc9a22);border-color:#ffe3a3;color:#1a1305;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 10px 24px rgba(245,185,66,.33);transform:translateY(-3px)}
+#lk.lk2 .lkt.on span,#lk.lk2 .lkt.on small{color:#1a1305}
+#lk.lk2 .lkt.on:after{content:"✓";position:absolute;top:-7px;right:-5px;width:22px;height:22px;border-radius:50%;background:#1a1305;border:2px solid #ffd57a;color:#ffd57a;font:800 11px/18px sans-serif;animation:lkpop .3s ease}
+#lk.lk2 .lkin{display:flex;align-items:center;gap:11px;height:58px;padding:0 8px 0 16px;border-radius:16px;border:1.5px solid var(--a);background:#16130f;box-shadow:0 0 0 4px rgba(245,185,66,.13)}
+#lk.lk2 .lkin svg{color:var(--a)}
+#lk.lk2 .lkin input{flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:none;color:var(--tx);text-align:left;font:700 17px ui-monospace,Menlo,monospace;letter-spacing:1.5px}
+#lk.lk2 .lkin input::placeholder{color:#6f6754}
+#lk.lk2 .lkin button{padding:11px 13px;border:0;border-radius:11px;background:#33270f;color:var(--a);font-weight:700;font-size:13px}
+#lk.lk2 .lkin.bad{border-color:var(--r);box-shadow:0 0 0 4px rgba(255,138,128,.14)}
+#lk.lk2 .lkin.shake{animation:lkshake .4s ease}
+#lk.lk2 .lkmsg{display:none;gap:10px;margin-top:11px;padding:11px 13px;text-align:left;border-radius:14px;border:1px solid rgba(255,138,128,.4);background:#3a1613;color:var(--r)}
+#lk.lk2 .lkmsg.on{display:flex}
+#lk.lk2 .lkmsg strong{display:block;font-size:13.5px}#lk.lk2 .lkmsg p{margin:2px 0 0;font-size:12.5px;color:#ffd0cb}
+#lk.lk2 .lkmsg.info{background:#241d10;border-color:#645029;color:var(--a)}#lk.lk2 .lkmsg.info p{color:var(--tx)}
+#lk.lk2 .lkfoot{padding-top:16px}#lk.lk2 .lkfoot p{margin:10px 0 0;font-size:12.5px}
+#lk.lk2 #lkgo{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:56px;border:0;border-radius:16px;background:linear-gradient(100deg,#ffd06a,#e9a62b);color:#1a1305;font-weight:800;font-size:16px;box-shadow:0 12px 28px rgba(245,185,66,.2)}
+#lk.lk2 #lkgo:disabled{opacity:.6}
+#lk.lk2 #lkx{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 18px;border:0;background:none;color:var(--mu);font-weight:700;font-size:14px}
+@media(max-height:720px){#lk.lk2 .lkem{zoom:.7}#lk.lk2 .lkt{height:74px}#lk.lk2 .lkt small{display:none}}
+@keyframes lkin{from{opacity:0}}
+@keyframes lkspin{to{transform:rotate(360deg)}}
+@keyframes lkfloat{50%{transform:translateY(-5px)}}
+@keyframes lkkey{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-18deg)}80%{transform:rotate(12deg)}90%{transform:rotate(-5deg)}}
+@keyframes lkshk{0%,60%,100%{transform:translateY(0)}72%{transform:translateY(-2px)}82%{transform:translateY(0)}}
+@keyframes lkpop{from{transform:scale(0)}}
+@keyframes lkshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* premium pass card */
+#lk.lk2{background:radial-gradient(70% 38% at 50% -4%,rgba(214,160,60,.22),transparent 70%),linear-gradient(180deg,#14110b,#09090a 60%)}
+#lk.lk2 .lkw{padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#lk.lk2 .pass{position:relative;overflow:hidden;flex:none;margin-top:14px;min-height:190px;border-radius:22px;padding:18px 20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:1px solid transparent;background:linear-gradient(135deg,#2b2415,#121009 48%,#241d10) padding-box,linear-gradient(135deg,#ffe2a0,#6b5121 30%,#3b2f18 65%,#e5b558) border-box;box-shadow:0 22px 40px rgba(0,0,0,.6),0 0 40px rgba(214,160,60,.12)}
+#lk.lk2 .pass:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 105% -10%,transparent 0 13px,rgba(255,215,130,.075) 13px 14px)}
+#lk.lk2 .pass:after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,236,190,.14),transparent);transform:translateX(-140px) rotate(18deg);animation:lksheen 4.5s ease-in-out infinite}
+#lk.lk2 .pass>*{position:relative;z-index:1}
+#lk.lk2 .ph{display:flex;justify-content:space-between;align-items:center;font:700 17px var(--serif);color:#f6e3b0}
+#lk.lk2 .seal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#2a1c02;background:radial-gradient(circle at 32% 28%,#fff0c4,#e8b449 45%,#9a6a14);box-shadow:0 0 0 4px #16130c,0 0 0 5px #8a6a2a,0 8px 18px rgba(0,0,0,.5);animation:lkglow 2.6s ease-in-out infinite}
+#lk.lk2 .seal svg{width:27px;height:27px}
+#lk.lk2 .seal.key svg{animation:lkkey 3.2s ease-in-out infinite}
+#lk.lk2 .num{font:600 17px ui-monospace,Menlo,monospace;letter-spacing:3px;color:#d9c48f}#lk.lk2 .num b{color:#f4eddc}
+#lk.lk2 .pf{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:#998c6c}
+#lk.lk2 .pf div{min-width:0}#lk.lk2 .pf div+div{text-align:right;flex:none}
+#lk.lk2 .pf b{display:block;margin-top:3px;font-size:13.5px;color:#f4eddc;overflow-wrap:anywhere}#lk.lk2 .pf b.bad{color:var(--r)}
+#lk.lk2 h2{font:600 26px var(--serif);margin-top:18px;letter-spacing:0}
+#lk.lk2 .lksub{font-size:13.5px}
+#lk.lk2 .trio{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:16px;padding:12px 0;border-top:1px solid #33291a;border-bottom:1px solid #33291a;font-size:11.5px;color:#bfb497}
+#lk.lk2 .trio div{display:flex;flex-direction:column;align-items:center;gap:7px}#lk.lk2 .trio div+div{border-left:1px solid #33291a}
+#lk.lk2 .trio svg{color:#e8b449;width:22px;height:22px}
+#lk.lk2 .lkmain{padding-top:6px}
+#lk.lk2 .lklab{justify-content:flex-start;align-items:center;gap:10px;margin:14px 2px 11px;color:#d8ceb4}
+#lk.lk2 .lklab:after{content:"";order:1;flex:1;height:1px;background:linear-gradient(90deg,#5a4520,transparent)}
+#lk.lk2 .lklab em{order:2}
+#lk.lk2 .lkt{height:86px;border-radius:16px;border-color:#3d311a;background:linear-gradient(180deg,#1b1710,#0f0d09)}
+#lk.lk2 .lkt b{font:600 27px var(--serif)}
+#lk.lk2 .lkt.on{background:linear-gradient(160deg,#fff0c0,#e9b84e 45%,#b88420);border-color:#ffefc2}
+#lk.lk2 .lkin{border-width:1px;border-color:#8a6a2a;background:#0f0d09;box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
+#lk.lk2 .lkin:focus-within{border-color:#f5b942;box-shadow:0 0 0 4px rgba(245,185,66,.14)}
+#lk.lk2 .lkin.bad{border-color:var(--r)}
+#lk.lk2 .lkfoot{padding-top:14px}
+#lk.lk2 #lkgo{background:linear-gradient(180deg,#ffe4a0,#e8b042 52%,#c98d22);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 28px rgba(232,176,66,.25)}
+#lk.lk2 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+#lk.lk2 .two button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;margin:0;padding:0;border-radius:16px;font-weight:800;font-size:15px}
+#lk.lk2 #lkget{position:relative;overflow:hidden;color:#ffd57a;border:1px solid #c99a3c;background:linear-gradient(180deg,#2a210f,#15110a);animation:lkglow 2.4s ease-in-out infinite}
+#lk.lk2 #lkget:after{content:"";position:absolute;top:0;bottom:0;left:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,230,170,.35),transparent);transform:translateX(-60px) skewX(-20deg);animation:lkrun 2.4s ease-in-out infinite;pointer-events:none}
+#lk.lk2 #lkget span{background:linear-gradient(90deg,#ffd57a 35%,#fff 50%,#ffd57a 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lktext 2.4s linear infinite}
+#lk.lk2 #lkget svg{animation:lksend 2.4s ease-in-out infinite}
+#lk.lk2 .two #lkx{margin:0;color:#e9e1cc;border:1px solid #38301f;background:linear-gradient(180deg,#1b1813,#100e0b)}
+@media(max-height:780px){#lk.lk2 .trio{display:none}}
+@media(max-height:720px){#lk.lk2 .pass{min-height:0;padding:12px 18px}#lk.lk2 .seal{width:42px;height:42px}#lk.lk2 .lkt{height:72px}#lk.lk2 h2{margin-top:12px;font-size:23px}}
+@keyframes lksheen{0%,20%{transform:translateX(-140px) rotate(18deg)}75%,100%{transform:translateX(460px) rotate(18deg)}}
+@keyframes lkglow{0%,100%{filter:drop-shadow(0 0 0 rgba(245,185,66,0))}50%{filter:drop-shadow(0 0 9px rgba(245,185,66,.5))}}
+@keyframes lkrun{0%,30%{transform:translateX(-60px) skewX(-20deg)}80%,100%{transform:translateX(220px) skewX(-20deg)}}
+@keyframes lktext{from{background-position:100% 0}to{background-position:-50% 0}}
+@keyframes lksend{0%,60%,100%{transform:translate(0,0)}72%{transform:translate(3px,-3px)}84%{transform:translate(-1px,1px)}}
+@media(prefers-reduced-motion:reduce){#lk.lk2,#lk.lk2 *,#lk.lk2 *:before,#lk.lk2 *:after{animation:none!important;transition:none!important}}
+#lk.lk2 .lktiles{gap:8px}
+#lk.lk2 .lkt{height:66px;border-radius:13px;border:1px solid #3d311a;background:#15120d;box-shadow:none}
+#lk.lk2 .lkt b{font:700 21px/1 var(--serif)}
+#lk.lk2 .lkt span{font-size:10.5px;margin-top:3px}
+#lk.lk2 .lkt small{display:block;font-size:9px;margin-top:2px}
+#lk.lk2 .lkt.on{background:linear-gradient(160deg,#ffe29a,#d99f2c);border-color:#ffe6ae;box-shadow:0 6px 16px rgba(245,185,66,.25);transform:translateY(-2px)}
+#lk.lk2 .lkt.on:after{width:18px;height:18px;top:-6px;right:-4px;font:800 10px/14px sans-serif}
+@media(max-height:720px){#lk.lk2 .lkt{height:58px}#lk.lk2 .lkt small{display:none}}
+/* Inter on the lock screens; the UID / account card (.pass) is left as it is */
+#lk.lk2 h2,#lk.lk2 .lksub,#lk.lk2 .trio,#lk.lk2 .lkmain,#lk.lk2 .lkmain *,#lk.lk2 .lkfoot,#lk.lk2 .lkfoot *,#lk.lk2 .lktop,#lk.lk2 .lktop *{font-family:Inter,system-ui,sans-serif}
+#lk.lk2 h2{font-weight:800;letter-spacing:-.5px}
+#lk.lk2 .lksub,#lk.lk2 .trio{font-weight:500;color:#c4baa2}
+#lk.lk2 .lklab{font-weight:700}
+#lk.lk2 .lkt b{font-weight:800}
+#lk.lk2 .lkt span{font-weight:600}
+#lk.lk2 .lkt small{font-weight:600}
+#lk.lk2 .lkt:not(.on) span{color:#c4baa2}
+#lk.lk2 .lkt:not(.on) small{color:#a89e86}
+#lk.lk2 .lkin input{font-weight:700}
+#lk.lk2 .lkmsg p{font-weight:500}
 </style>
 <div id="authx"><div class="axab"><div class="axhd"><h1>My TradeCard</h1></div><div class="axw"><div class="ldx" role="status" aria-label="Loading"><i class="r1"></i><i class="r2"></i><b></b></div><span>Loading…</span></div></div></div>
 
@@ -1401,9 +1661,25 @@ function collect(){var o={id:eid||Date.now()};F.forEach(function(f){o[f]=$(f).va
 
 
 /* ---------- backup ---------- */
+var ADMIN_EMAILS=['mytradecardteam@gmail.com','toyazgamerz@gmail.com'];
+function isAdminMail(e){return ADMIN_EMAILS.indexOf(String(e||'').toLowerCase())>=0}
+function roleBadge(a){var u='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/></svg>',d='<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';return a.admin?'<button type="button" class="rbdg" onclick="tjAdmin()">'+d+'Admin</button>':'<span class="rbdg">'+u+'User</span>'}
+var SET_I='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>';
+function setBtn(){var o=!!window._setOpen;return '<button type="button" class="setb'+(o?' on':'')+'" onclick="setTog(this)" aria-label="Settings" aria-expanded="'+o+'">'+SET_I+'</button>'}
+function setMenu(){return '<div class="setm'+(window._setOpen?' on':'')+'"><div><div class="setbox"><button type="button" onclick="tjLogout()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg><span>Log out<small>Your data stays in your account</small></span></button><button type="button" class="del" onclick="tjDeleteAccount()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Delete account<small>Removes all data permanently</small></span></button></div></div></div>'}
+function setTog(b){var o=window._setOpen=!window._setOpen;b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.closest('.acc').querySelector('.setm').classList.toggle('on',o)}
+function slideHTML(){return '<div class="sld"><i class="sldf"></i><span>Slide to enter access code</span><button type="button" class="sldk" aria-label="Enter access code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>'}
+(function(){var d=null;
+function put(x){d.t.style.setProperty('--x',x+'px');d.t.style.setProperty('--p',d.max?x/d.max:0);d.x=x}
+document.addEventListener('pointerdown',function(e){var k=e.target.closest&&e.target.closest('.sldk');if(!k||d)return;var t=k.parentNode;d={t:t,id:e.pointerId,s:e.clientX,x:0,max:t.clientWidth-k.offsetWidth-8};window._sld=true;t.classList.add('drag');try{k.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',function(e){if(!d||e.pointerId!=d.id)return;put(Math.max(0,Math.min(d.max,e.clientX-d.s)))});
+function end(e){if(!d||e.pointerId!=d.id)return;var g=d,ok=e.type=='pointerup'&&g.x>=g.max*.85;g.t.classList.remove('drag');put(ok?g.max:0);d=null;window._sld=false;
+if(ok){try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}setTimeout(function(){window.tjCodeBox&&window.tjCodeBox();g.t.style.setProperty('--x','0px');g.t.style.setProperty('--p',0)},220)}}
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+document.addEventListener('click',function(e){if(e.detail===0&&e.target.closest&&e.target.closest('.sldk')&&window.tjCodeBox)window.tjCodeBox()})})();
 function acctCard(){var a=window.__acct||{};var o=!!window._acOpen;
 if(!a.email)return '<div class="sc acc'+(o?' open':'')+'"><button type="button" class="actg" aria-expanded="'+o+'" aria-controls="acb" onclick="acTog(this)"><span>Account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acb" id="acb"><div><p class="mu" style="margin:0 0 4px;font-weight:700">Not signed in</p><p class="mu" style="margin:0 0 14px">You are using the app without an account. Your trades stay on this device only and are not backed up. Log in or sign up to save them to your account.</p><div class="row2" style="margin-bottom:6px"><button type="button" class="btn" onclick="tjOpenAuth(\'in\')">Log in</button><button type="button" class="btn s" onclick="tjOpenAuth(\'up\')">Sign up</button></div></div></div></div>';
-return '<div class="sc acc'+(o?' open':'')+'"><button type="button" class="actg" aria-expanded="'+o+'" aria-controls="acb" onclick="acTog(this)"><span>Account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acb" id="acb"><div><p class="mu" style="margin:0 0 4px">Signed in as</p><p style="margin:0 0 6px;font-weight:700;word-break:break-all">'+esc(a.email)+'</p><p class="mu" id="acst" style="margin:0 0 12px">'+esc(a.status||'')+'</p><button class="btn s" onclick="tjLogout()">Log out</button><div class="dzone"><p class="mu">Permanently delete your account and all saved data.</p><button type="button" class="btn s d" onclick="tjDeleteAccount()">Delete account</button></div></div></div></div>'}
+return '<div class="sc acc'+(o?' open':'')+'"><button type="button" class="actg" aria-expanded="'+o+'" aria-controls="acb" onclick="acTog(this)"><span>Account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acb" id="acb"><div><div class="acw"><div class="acid"><p class="mu">Signed in as</p><p class="acem" style="--n:'+a.email.length+'">'+esc(a.email)+'</p></div>'+setBtn()+'</div>'+setMenu()+'<div class="actags">'+roleBadge(a)+''+(isAdminMail(a.email)?'':'<span class="vst '+(a.acc&&a.acc.ok?'ok">Verified':'no">Unverified')+'</span>')+'</div><div class="acinfo"><div><span>UID</span><b>'+esc(a.code||'…')+'</b></div>'+(isAdminMail(a.email)?'':'<div><span>Access</span><b>'+esc(a.acc?a.acc.text:'…')+'</b></div>')+'<div><span>Sync</span><b id="acst">'+esc(a.status||'')+'</b></div></div>'+(!isAdminMail(a.email)?slideHTML():'')+(a.verified?'':'<button type="button" class="btn s acbtn" onclick="tjVerify()">Send verification email</button>')+'</div></div></div>'}
 function acTog(b){var c=b.parentNode,o=c.classList.toggle('open');window._acOpen=o;b.setAttribute('aria-expanded',o);if(o)setTimeout(function(){if(window._acOpen)c.scrollIntoView({block:'nearest',behavior:'smooth'})},380)}
 function backupCard(){return acctCard()+'<details class=\"sc\"><summary>Backup &amp; restore</summary><p class=\"mu\" style=\"margin:0 0 10px\">Your data is saved to your account in the cloud. You can also export a copy to keep it safe.</p><textarea id="bk" placeholder="Backup appears here. To restore, paste it here and tap Restore."></textarea><div class="row2" style="margin-top:12px"><button class="btn s" onclick="bkOut()">Export</button><button class="btn s" onclick="bkIn()">Restore</button></div></details>'}
 function bkOut(){var e=$('bk');e.value=JSON.stringify({trades:T,settings:ST});e.focus();e.select();try{navigator.clipboard.writeText(e.value).then(function(){toast('Copied to clipboard')},function(){toast('Select all and copy')})}catch(x){toast('Select all and copy')}}
@@ -2143,7 +2419,7 @@ async function doEmail(){
   err('');busy(true);
   try{
     if(mode=='in')await withTO(S.signInWithEmailAndPassword(auth,em,pw),20000);
-    else await withTO(S.createUserWithEmailAndPassword(auth,em,pw),20000);
+    else{var nc=await withTO(S.createUserWithEmailAndPassword(auth,em,pw),20000);S.sendEmailVerification(nc.user).then(function(){alert('Verification link sent to '+em+'. Check your inbox and spam folder.')}).catch(function(e){console.error(e)})}
   }catch(e){err(friendly(e));busy(false)}
 }
 async function doReset(){
@@ -2183,9 +2459,10 @@ function cloudTrade(t){
 }
 function qTrades(){if(!uid||!ready)return;clearTimeout(tTimer);tTimer=setTimeout(pushTrades,1000)}
 function qPrefs(){if(!uid||!ready)return;clearTimeout(pTimer);pTimer=setTimeout(pushPrefs,1000)}
+var pend=0;
 async function pushTrades(){
   if(!uid||!db)return;
-  var T=window.T||[],ids={},touched=false,ops=[];
+  var T=window.T||[],ids={},touched=false,ops=[],sent=[];
   T.forEach(function(t){
     if(!t||t.id==null)return;
     ids[t.id]=1;
@@ -2193,7 +2470,7 @@ async function pushTrades(){
     if(synced[t.id]!==b){
       t._u=Date.now();touched=true;
       ops.push(S.setDoc(S.doc(db,'users',uid,'trades',String(t.id)),cloudTrade(t)));
-      synced[t.id]=b;
+      synced[t.id]=b;sent.push(t.id);
     }
   });
   Object.keys(synced).forEach(function(id){
@@ -2202,15 +2479,17 @@ async function pushTrades(){
   if(touched&&window.__origPersist)window.__origPersist();
   if(!ops.length)return;
   setStatus('Saving…');
-  try{await Promise.all(ops);setStatus('Saved to cloud · '+tm())}
-  catch(e){setStatus('Will sync when online')}
+  /* remember unsaved trades, so a reload never drops them */
+  lsSet('tjdt','1');pend++;
+  try{await Promise.all(ops);pend--;if(!pend&&Object.keys(synced).every(function(k){return synced[k]!==''}))lsDel('tjdt');setStatus('Saved to cloud · '+tm())}
+  catch(e){pend--;sent.forEach(function(id){if(id in synced)synced[id]=''});setStatus(e.code=='permission-denied'?'Not saved · access ended':'Will sync when online')}
 }
 async function pushPrefs(){
   if(!uid||!db)return;
   try{await S.setDoc(S.doc(db,'users',uid,'meta','prefs'),{v:readPrefs(),_u:Date.now()});setStatus('Saved to cloud · '+tm())}
   catch(e){setStatus('Will sync when online')}
 }
-function wipeLocal(){WIPE_KEYS.forEach(lsDel)}
+function wipeLocal(){WIPE_KEYS.forEach(lsDel);lsDel('tjban');lsDel('tjexp');lsDel('tjdt')}
 
 async function pullAndMerge(){
   var tsnap=await S.getDocs(S.collection(db,'users',uid,'trades'));
@@ -2221,7 +2500,7 @@ async function pullAndMerge(){
   if(prev&&prev!==uid){wipeLocal();prev=null}
   var local=readTrades();
   var cloudN=Object.keys(cloud).length;
-  var union=(prev!==uid)||fromCache||(cloudN===0&&local.length>0);
+  var union=(prev!==uid)||fromCache||!!ls('tjdt')||(cloudN===0&&local.length>0);
   var res={};
   Object.keys(cloud).forEach(function(k){res[k]=cloud[k]});
   if(union){
@@ -2253,6 +2532,354 @@ async function pullAndMerge(){
   return {changed:changed,needPrefs:needPrefs,fromCache:fromCache};
 }
 
+/* ---------- UID, roles, admin panel ---------- */
+function isAdmin(u){return !!(u&&u.emailVerified&&isAdminMail(u.email))}
+async function register(user){
+  try{
+    if(!user.emailVerified){await user.reload();}
+    if(user.emailVerified)await user.getIdToken(true);
+    var me=S.doc(db,'directory',user.uid),cn=S.doc(db,'counters','users');
+    var code=await S.runTransaction(db,async function(tx){
+      var m=await tx.get(me),info={email:user.email||'',verified:user.emailVerified,lastLogin:Date.now()};
+      if(m.exists()){tx.update(me,info);return m.data().code}
+      var c=await tx.get(cn),next=c.exists()?c.data().last+1:11111;
+      tx.set(cn,{last:next});info.code=next;tx.set(me,info);return next;
+    });
+    if(uid!==user.uid)return;
+    lsSet('tjcode_'+uid,String(code));
+    Object.assign(window.__acct,{code:code,verified:user.emailVerified,admin:isAdmin(user)});
+    refreshAcct();
+  }catch(e){console.error(e)}
+}
+window.tjVerify=async function(){
+  var u=auth&&auth.currentUser;if(!u)return;
+  try{await u.reload();
+    if(u.emailVerified){await register(u);alert('Your email is verified.');return}
+    await S.sendEmailVerification(u);alert('Email sent. Click the link, then reopen the app.');
+  }catch(e){alert('Could not send. Try again in a little while.')}
+};
+/* ---------- access codes and 14-day trial ---------- */
+var DAY=864e5,PLANS={'1M':30,'3M':90,'6M':180,'12M':365},myAcc=null;
+function left(end){return Math.max(0,Math.ceil((end-Date.now())/DAY))}
+/* plan days start after the earlier plan's end (prev) when there was time left */
+function planEnd(a){return Math.max(Math.floor(a.at.toMillis()),a.prev||0)+PLANS[a.plan]*DAY}
+/* total months of the running plan, including time carried from earlier codes */
+function planLabel(a){return Math.ceil((planEnd(a)-Math.floor(a.at.toMillis()))/(31*DAY))+'M'}
+function accState(trialAt,a){
+  if(a&&a.at){var end=planEnd(a);if(end>Date.now())return{ok:true,end:end,text:planLabel(a)+' · '+left(end)+' days left'}}
+  var t=trialAt+14*DAY;
+  return{ok:false,end:t,text:t>Date.now()?'Trial · '+left(t)+' days left':'Expired'};
+}
+async function gate(user){
+  if(isAdminMail(user.email)){lsDel('tjexp');hideLock();return}
+  try{
+    var tr=S.doc(db,'trials',user.uid),t=await S.getDoc(tr);
+    if(!t.exists()){await S.setDoc(tr,{at:S.serverTimestamp()});t=await S.getDoc(tr)}
+    var a=await S.getDoc(S.doc(db,'access',user.uid));
+    if(uid!==user.uid)return;
+    myAcc=accState(t.data({serverTimestamps:'estimate'}).at.toMillis(),a.exists()?a.data({serverTimestamps:'estimate'}):null);
+    lsSet('tjexp',String(myAcc.end));applyAcc();
+    /* ask the server: it refuses this write when access has ended, whatever the phone's date says */
+    S.setDoc(S.doc(db,'users',user.uid,'meta','ping'),{t:S.serverTimestamp()}).catch(function(e){
+      if(e.code!=='permission-denied'||uid!==user.uid)return;
+      myAcc.ok=false;myAcc.end=0;myAcc.text='Expired';lsSet('tjexp','1');applyAcc();
+    });
+  }catch(e){console.error(e)}
+}
+function applyAcc(){
+  if(!myAcc||!uid||isAdminMail(email))return;
+  if(ls('tjtest')===uid)myAcc.end=Date.now()-1;
+  if(myAcc.end<=Date.now()){myAcc.ok=false;myAcc.text='Expired'}
+  window.__acct.acc=myAcc;refreshAcct();
+  var b=$$('trb'),v=$$('v0');
+  if(!myAcc.ok&&myAcc.end>Date.now()&&v){
+    if(!b){b=document.createElement('button');b.id='trb';b.type='button';b.onclick=function(){showLock(false)};v.insertBefore(b,v.firstChild)}
+    b.textContent='Unverified · '+left(myAcc.end)+' days left · Enter code';
+  }else if(b)b.remove();
+  if(myAcc.end<=Date.now())showLock(true);else if($$('lk')&&$$('lk').dataset.hard)hideLock();
+}
+function hideLock(){var e=$$('lk');if(e&&!e.classList.contains('ban'))e.remove()}
+function lkI(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+var LK_LOCK='<rect x="4" y="11" width="16" height="10" rx="3"/><path class="shk" d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>',
+LK_KEY='<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+LK_CLOCK='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+LK_USER='<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/>',
+LK_SHIELD='<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+LK_PN={'1M':'1 month','3M':'3 months','6M':'6 months','12M':'12 months'},lkSel='';
+/* Get code: put a WhatsApp/Telegram link here (e.g. 'https://wa.me/8801XXXXXXXXX'). Empty = email the admin. */
+var GET_CODE_LINK='';
+var LK_SEND='<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',LK_OUT='<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',LK_X='<path d="M6 6l12 12M18 6L6 18"/>',LK_CLOUD='<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/>';
+function lkGet(){
+  var a=window.__acct||{},msg='Hello, I need an access code.\nPlan: '+(lkSel?LK_PN[lkSel]:'(not selected)')+'\nAccount: '+(a.email||'')+'\nUID: '+(a.code||'');
+  if(GET_CODE_LINK){window.open(GET_CODE_LINK+(/wa\.me/.test(GET_CODE_LINK)?'?text='+encodeURIComponent(msg):''),'_blank','noopener');return}
+  var to=ADMIN_EMAILS[0];
+  location.href='mailto:'+to+'?subject='+encodeURIComponent('Access code request')+'&body='+encodeURIComponent(msg);
+  lkMsg('','If your email app did not open, write to '+to);
+}
+function lkPaste(){
+  var inp=$$('lkc'),btn=$$('lkpaste'),done=false,timer;
+  var C=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Clipboard;
+  function fail(msg){
+    if(!$$('lkc'))return;
+    btn.textContent='Paste';inp.focus();inp.select();
+    lkMsg('',msg||'Auto paste is blocked here. Press and hold the code box, then tap Paste.');
+  }
+  function got(t){
+    if(done)return;done=true;clearTimeout(timer);
+    if(!$$('lkc'))return;
+    btn.textContent='Paste';
+    if(t&&String(t).trim()){inp.value=lkClean(String(t).trim());lkCheck(false)}
+    else fail('Nothing to paste. Copy the code first, then tap Paste.');
+  }
+  function no(){if(done)return;done=true;clearTimeout(timer);fail()}
+  function web(){
+    if(!navigator.clipboard||!navigator.clipboard.readText){no();return}
+    navigator.clipboard.readText().then(got,no);
+  }
+  btn.textContent='…';
+  /* some in-app browsers never answer: show help, but still accept a late answer */
+  timer=setTimeout(function(){fail()},2500);
+  try{
+    if(C&&C.read)C.read().then(function(r){got(r&&r.value)},web);else web();
+  }catch(x){no()}
+}
+/* keep the lock screen still: shrink it to fit, and block drag when there is nothing to scroll */
+function lkFit(){
+  var e=$$('lk'),w=e&&e.querySelector('.lkw');if(!w||document.activeElement===$$('lkc'))return;
+  w.style.zoom='';w.style.minHeight='0';
+  var h=w.offsetHeight,v=e.clientHeight;w.style.minHeight='';
+  if(h>v)w.style.zoom=Math.max(.75,v/h);
+}
+window.addEventListener('resize',lkFit);
+/* pick the code out of a copied message */
+function lkClean(t){t=String(t).toUpperCase();var m=t.match(/\b(?:1|3|6|12)M-[A-Z0-9]{4,}/);return (m?m[0]:t.replace(/\s+/g,'')).slice(0,16)}
+function showLock(hard){
+  if(ls('tjban'))return;
+  var old=$$('lk');if(old&&(old.dataset.hard?'1':'')===(hard?'1':'')){lkInfo();return}hideLock();
+  lkSel='';
+  var e=document.createElement('div');e.id='lk';e.className='lk2'+(hard?' hard':'');if(hard)e.dataset.hard='1';
+  e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','lkh');
+  var row=function(ic,t,id,c){return '<div class="lkrow">'+lkI(ic)+t+'<b id="'+id+'"'+(c?' class="'+c+'"':'')+'>—</b></div>'};
+  e.innerHTML='<div class="lkw"><div class="lktop">'+(hard?'<span>My TradeCard</span><span class="lktag red">'+lkI(LK_CLOCK)+'Access expired</span>':'<button type="button" class="lkback">'+lkI('<path d="M15 5l-7 7 7 7"/>')+'Account</button>')+'</div>'
+  +'<div class="pass"><div class="ph">My TradeCard<span class="seal '+(hard?'lock':'key')+'">'+lkI(hard?LK_LOCK:LK_KEY)+'</span></div><div class="num">UID <b id="lkuid">—</b></div><div class="pf"><div>Account<b id="lkmail">—</b></div><div>'+(hard?'Expired on<b id="lkend" class="bad">—</b>':'Days left<b id="lkdays">—</b>')+'</div></div></div>'
+  +'<h2 id="lkh">'+(hard?'Your access has ended':'Activate your account')+'</h2><p class="lksub">'+(hard?'Choose your plan, then enter your new code.':'Choose your plan, then enter the code you received from the admin.')+'</p>'
+  +'<div class="trio"><div>'+lkI(LK_CLOUD)+'Cloud sync</div><div>'+lkI(LK_SHIELD)+'Trades safe</div><div>'+lkI(LK_KEY)+'One-time code</div></div>'
+  +'<div class="lkmain"><div class="lklab">1. Select your plan<em id="lksel"></em></div><div class="lktiles" role="radiogroup" aria-label="Plan">'
+  +Object.keys(PLANS).map(function(k){var n=parseInt(k,10);return '<button type="button" role="radio" aria-checked="false" class="lkt" data-p="'+k+'"><b>'+n+'</b><span>month'+(n>1?'s':'')+'</span><small>'+PLANS[k]+' days</small></button>'}).join('')
+  +'</div><div class="lklab">2. Enter access code</div><div class="lkin">'+lkI(LK_KEY)+'<input id="lkc" aria-label="Access code" placeholder="XX-XXXXXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16"><button type="button" id="lkpaste">Paste</button></div>'
+  +'<div class="lkmsg" role="alert">'+lkI('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/>')+'<div><strong id="lkmt"></strong><p id="lkm"></p></div></div></div>'
+  +'<div class="lkfoot"><button type="button" id="lkgo">'+lkI(hard?LK_LOCK:LK_SHIELD)+'<span>'+(hard?'Unlock account':'Verify code')+'</span></button><div class="two"><button type="button" id="lkget">'+lkI(LK_SEND)+'<span>Get code</span></button><button type="button" id="lkx">'+lkI(hard?LK_OUT:LK_X)+(hard?'Log out':'Cancel')+'</button></div></div></div>';
+  document.body.appendChild(e);lkInfo();requestAnimationFrame(lkFit);
+  e.addEventListener('touchmove',function(ev){if(e.scrollHeight<=e.clientHeight+2&&ev.cancelable)ev.preventDefault()},{passive:false});
+  $$('lkx').onclick=hard?function(){window.tjLogout()}:hideLock;
+  var bk=e.querySelector('.lkback');if(bk)bk.onclick=hideLock;
+  [].forEach.call(e.querySelectorAll('.lkt'),function(t){t.onclick=function(){
+    lkSel=lkSel===t.dataset.p?'':t.dataset.p;[].forEach.call(e.querySelectorAll('.lkt'),function(x){x.classList.toggle('on',x.dataset.p===lkSel);x.setAttribute('aria-checked',x.dataset.p===lkSel)});
+    $$('lksel').textContent=lkSel?LK_PN[lkSel]+' selected':'';lkCheck(false);
+  }});
+  var inp=$$('lkc');
+  inp.oninput=function(){inp.value=inp.value.toUpperCase().replace(/\s+/g,'');lkCheck(false)};
+  inp.onkeydown=function(ev){if(ev.key==='Enter')redeem()};
+  $$('lkpaste').onclick=lkPaste;$$('lkget').onclick=lkGet;
+  inp.onpaste=function(ev){var t=ev.clipboardData&&ev.clipboardData.getData('text');if(t){ev.preventDefault();inp.value=lkClean(t);lkCheck(false)}};
+  $$('lkgo').onclick=redeem;
+}
+function lkInfo(){
+  var ac=window.__acct||{},set=function(i,v){var x=$$(i);if(x)x.textContent=v};
+  set('lkmail',ac.email||'—');set('lkuid',ac.code||'—');
+  set('lkend',day((myAcc&&myAcc.end)||+ls('tjexp')));
+  if(myAcc){var n=left(myAcc.end);set('lkdays',n+(n==1?' day':' days'))}
+}
+function lkMsg(title,text){
+  var e=$$('lk'),m=$$('lkm');if(!e||!m)return;
+  $$('lkmt').textContent=title||'';m.textContent=text||'';
+  var box=e.querySelector('.lkmsg'),w=e.querySelector('.lkin');box.classList.toggle('on',!!(title||text));box.classList.toggle('info',title==='');w.classList.toggle('bad',!!title);
+  if(title){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(x){}}
+}
+/* true only when the selected plan and the code match */
+function lkCheck(submit){
+  var code=$$('lkc').value.trim().toUpperCase(),m=code.match(/^([0-9]+M)-/),plan=m&&m[1];
+  if(!lkSel){if(submit||plan)lkMsg('Select your plan first','Tap the plan you bought, then verify.');else lkMsg();return false}
+  if(plan&&PLANS[plan]&&plan!==lkSel){lkMsg('Wrong code for this plan','You selected '+LK_PN[lkSel]+', but this is a '+parseInt(plan,10)+' month code.');return false}
+  if(submit&&(!plan||!PLANS[plan]||code.length<=plan.length+1)){lkMsg('Enter a valid code','Type the full code exactly as you received it.');return false}
+  lkMsg();return true;
+}
+/* TEST CODES: preview the expired screen on this device. Server data is not changed.
+   Delete lkTest() and its call in redeem() before release if you do not want them. */
+async function lkTest(code){
+  if(code!=='TEST-EXPIRE'&&code!=='TEST-RESET')return false;
+  var u=auth&&auth.currentUser;
+  if(!u||!myAcc){lkMsg('No connection','Sign in and connect to the internet first.');return true}
+  if(isAdminMail(u.email)){lkMsg('Use a normal account','Admin accounts are never locked.');return true}
+  if(code==='TEST-EXPIRE'){lsSet('tjtest',u.uid);hideLock();applyAcc()}
+  else{lsDel('tjtest');hideLock();await gate(u)}
+  return true;
+}
+async function redeem(){
+  var go=$$('lkgo');if(!go||go.disabled)return;
+  if(await lkTest($$('lkc').value.trim().toUpperCase()))return;
+  if(!lkCheck(true))return;
+  var code=$$('lkc').value.trim().toUpperCase(),plan=code.split('-')[0],u=auth&&auth.currentUser;
+  if(!u){lkMsg('No connection','Connect to the internet and try again.');return}
+  lkMsg('','Checking your code…');go.disabled=true;
+  try{
+    await withTO(S.runTransaction(db,async function(tx){var ref=S.doc(db,'access',u.uid),old=await tx.get(ref),o=old.exists()?old.data():null,used=o?o.used||[o.code]:[];var data={plan:plan,code:code,at:S.serverTimestamp(),used:used.concat([code])};if(o&&o.at)data.prev=planEnd(o);tx.set(ref,data)}),20000);
+    lsDel('tjtest');hideLock();if(typeof window.toast=='function')window.toast('Access code accepted');await gate(u);pushTrades();pushPrefs();
+  }catch(e){console.error(e);go.disabled=false;if(e.code=='permission-denied')lkMsg('Code not accepted','It is wrong, already used or expired.');else lkMsg('Could not check','Please try again.')}
+}
+window.tjCodeBox=function(){showLock(false)};
+setInterval(applyAcc,60000);
+if(+ls('tjexp')&&Date.now()>+ls('tjexp'))showLock(true);
+
+/* ---------- ban ---------- */
+var banOff=null;
+function banInfo(){
+  var ac=window.__acct||{},u=auth&&auth.currentUser;
+  return{email:ac.email||(u&&u.email)||'',code:ac.code||(u&&ls('tjcode_'+u.uid))||''};
+}
+function banMail(){
+  var i=banInfo(),to=ADMIN_EMAILS[0];
+  var msg='Hello My TradeCard Support,\n\nMy account has been banned and I cannot use the app. I believe this may be a mistake. Could you please review my account and unban it? If I have broken any rule, please let me know the reason.\n\nAccount: '+(i.email||'-')+'\nUID: '+(i.code||'-')+'\n\nThank you.';
+  location.href='mailto:'+to+'?subject='+encodeURIComponent('Unban request - UID '+(i.code||'-'))+'&body='+encodeURIComponent(msg);
+  var n=$$('bnhint');if(n)n.textContent='If your email app did not open, write to '+to;
+}
+function banScreen(on){
+  var e=$$('lk');
+  if(!on){if(e&&e.classList.contains('ban'))e.remove();return}
+  if(e&&e.classList.contains('ban'))return;if(e)e.remove();
+  e=document.createElement('div');e.id='lk';e.className='ban';e.dataset.hard='b';
+  e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');
+  var ic=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'};
+  e.innerHTML='<div class="bnx-wrap"><div class="bnx-top"><span>My TradeCard</span><em>Banned</em></div>'
+  +'<div class="bnx-ic"><i></i><i></i><span>'+ic('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>')+'</span></div>'
+  +'<h2>Account banned</h2><p class="bnx-sub">The admin has blocked this account. You cannot use the app right now.</p>'
+  +'<div class="bnx-card"><div>UID<b id="bnuid">—</b></div><div>Account<b id="bnmail">—</b></div><div>Status<b class="red">● Blocked</b></div></div>'
+  +'<div class="bn2">'+ic('<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>')+'<span>Your trades are not deleted. If you think this is a mistake, contact the admin with your UID.</span></div>'
+  +'<div class="bnx-foot"><button type="button" id="bncontact">'+ic('<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>')+'Contact admin</button>'
+  +'<button type="button" id="lkx">'+ic('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>')+'Log out</button><p id="bnhint"></p></div></div>';
+  document.body.appendChild(e);
+  $$('lkx').onclick=function(){window.tjLogout()};$$('bncontact').onclick=banMail;
+  (function fill(n){
+    if(!e.isConnected)return;var i=banInfo();
+    $$('bnuid').textContent=i.code||'—';$$('bnmail').textContent=i.email||'—';
+    if(n<10&&(!i.code||!i.email))setTimeout(function(){fill(n+1)},800);
+  })(0);
+}
+function watchBan(user){
+  if(banOff)banOff();
+  if(isAdminMail(user.email)){lsDel('tjban');return}
+  banOff=S.onSnapshot(S.doc(db,'bans',user.email.toLowerCase()),function(d){
+    if(d.exists()){lsSet('tjban','1');banScreen(true)}
+    else if(!d.metadata.fromCache){var was=ls('tjban');lsDel('tjban');banScreen(false);if(was)location.reload()}
+  },function(e){console.error(e)});
+}
+if(ls('tjban'))banScreen(true);
+
+/* ---------- admin panel ---------- */
+var admOpen={},admList=[],admF='all',admQ='',admMsg='';
+function newCode(p){var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));return p+'-'+Array.from(r,function(x){return a[x%a.length]}).join('')}
+function day(ms){return ms?new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—'}
+var LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>';
+function admKind(x){return x.banned?'ban':x.ok?'yes':'no'}
+function admDraw(){
+  var el=$$('adm');if(!el)return;
+  var n={yes:0,no:0,ban:0},all=admList.length,off=0;
+  admList.forEach(function(x){n[admKind(x)]++});
+  var col={yes:'var(--g)',no:'var(--gold)',ban:'var(--r)'},name={yes:'Verified',no:'Unverified',ban:'Banned'};
+  var arcs='',legend='';
+  Object.keys(name).forEach(function(k){
+    var p=all?n[k]*100/all:0;
+    if(p){arcs+='<circle cx="21" cy="21" r="18" pathLength="100" style="stroke:'+col[k]+'" stroke-dasharray="'+Math.max(p-(p<100?1:0),.5)+' 100" stroke-dashoffset="'+(-off)+'"/>';off+=p}
+    legend+='<button type="button" data-k="'+k+'" class="'+(admF==k?'on':'')+'"><i style="background:'+col[k]+'"></i>'+name[k]+'<span>'+Math.round(p)+'%</span><b>'+n[k]+'</b></button>';
+  });
+  el.querySelector('.st').innerHTML='<div class="dn"><svg viewBox="0 0 42 42">'+arcs+'</svg><div><b>'+all+'</b><small>total</small></div></div><div class="lg">'+legend+'</div>';
+  [].forEach.call(el.querySelectorAll('.af button'),function(b){var k=b.dataset.k;b.classList.toggle('on',k==admF);b.textContent={all:'All '+all,yes:'Verified '+n.yes,no:'Unverified '+n.no}[k]});
+  var L=admList.filter(function(x){return(admF=='all'||admF==admKind(x))&&(x.email+' '+x.code).toLowerCase().indexOf(admQ)>=0});
+  var box=el.querySelector('.al');
+  if(admMsg){box.innerHTML='<div class="box msg">'+admMsg+'</div>';return}
+  if(!L.length){box.innerHTML='<div class="box msg">No accounts match.<button type="button" data-clear>Show all accounts</button></div>';return}
+  box.innerHTML=L.map(function(x){
+    var k=admKind(x),mail=esc2((x.email||'').toLowerCase()),open=!!admOpen[(x.email||'').toLowerCase()];
+    var codes=x.codes?'<div class="ct">'+LOCK+'Private access codes</div><div class="cg">'+Object.keys(PLANS).map(function(p){return '<button type="button" data-c="'+esc2(x.codes[p].code)+'" aria-label="Copy '+p+' code"><b>'+p+'</b><em>Copy</em><small>'+esc2(x.codes[p].code)+'</small></button>'}).join('')+'</div>':'';
+    var ban=x.admin?'':'<div class="ab"><div><b>'+(x.banned?'Unban account':'Ban account')+'</b><small>'+(x.banned?'Restores app access.':'Blocks app access. Trades are kept.')+'</small></div><button type="button" data-ban="'+mail+'" class="'+(x.banned?'un':'')+'">'+(x.banned?'Unban':'Ban')+'</button></div>';
+    return '<div class="box au'+(open?' open':'')+'" style="--c:'+col[k]+'"><button type="button" class="hd" data-m="'+mail+'" aria-expanded="'+open+'"><span class="av">'+esc2((x.email||'?')[0].toUpperCase())+'</span><span class="who"><b>'+esc2(x.email)+'</b><small>UID '+esc2(x.code)+' · '+esc2(x.banned?'Banned by admin':x.sub)+'</small></span><span class="pl">'+(x.admin?'Admin':name[k])+'</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>'
+    +(open?'<div class="bdy"><div class="kv">Access<b>'+esc2(x.text)+'</b></div><div class="kv">Email<b style="color:'+(x.verified?'var(--g)':'var(--gold)')+'">'+(x.verified?'Verified':'Not verified')+'</b></div><div class="kv">Last login<b>'+day(x.lastLogin)+'</b></div>'+codes+ban+'</div>':'')+'</div>';
+  }).join('');
+}
+async function loadUser(d,acc){
+  var x=Object.assign({},d.data());x.admin=isAdminMail(x.email);
+  if(x.admin){x.ok=true;x.sub='Full access';x.text='Full access';x.why='Admin account, full access';return x}
+  var a=acc[d.id],t=await S.getDoc(S.doc(db,'trials',d.id));
+  var st=accState(t.exists()?t.data().at.toMillis():Date.now(),a);x.ok=st.ok;x.text=st.text;
+  x.sub=st.ok?planLabel(a)+' plan, '+left(st.end)+' days left':a&&a.at?'Plan ended':st.end>Date.now()?'Free trial':'Trial ended';
+  x.why=st.ok?'Active '+planLabel(a)+' plan, '+left(st.end)+' days left':a&&a.at?(st.end>Date.now()?'Plan ended, still on free trial':'Plan expired, no new code used'):(st.end>Date.now()?'Free trial, no access code used yet':'Trial ended, no access code used');
+  var ref=S.doc(db,'codes',d.id),c=await S.getDoc(ref),codes=c.exists()?c.data():{},ch=false,used=a?a.used||[a.code]:[];
+  Object.keys(PLANS).forEach(function(p){var k=codes[p];if(!k||used.indexOf(k.code)>=0){codes[p]={code:newCode(p)};ch=true}});
+  if(ch)await S.setDoc(ref,codes);
+  x.codes=codes;return x;
+}
+/* works from a local file too, where the Clipboard API is blocked */
+function copyText(t,done){
+  function old(){var x=document.createElement('textarea'),ok=false;x.value=t;x.readOnly=true;x.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch(e){}x.remove();done(ok)}
+  try{navigator.clipboard.writeText(t).then(function(){done(true)},old)}catch(e){old()}
+}
+function banAsk(u){
+  var word=u.banned?'UNBAN':'BAN',m=document.createElement('div');m.id='bnm';
+  m.innerHTML='<div role="dialog" aria-modal="true"><h3>'+(u.banned?'Unban':'Ban')+' this account?</h3><p><b>'+esc2(u.email)+'</b><br>'+(u.banned?'This user will be able to use the app again.':'This user will be blocked from the app until you unban them. Their trades are not deleted.')+'</p><p>Type <b>'+word+'</b> to confirm.</p><input id="bnt" autocomplete="off" autocapitalize="characters" placeholder="'+word+'"><p id="bne"></p><div class="row"><button type="button" id="bnno">Cancel</button><button type="button" id="bnok" class="'+(u.banned?'un':'')+'" disabled>'+(u.banned?'Unban':'Ban')+'</button></div></div>';
+  document.body.appendChild(m);
+  var ok=$$('bnok');
+  $$('bnt').oninput=function(){ok.disabled=this.value.trim().toUpperCase()!==word};
+  $$('bnno').onclick=function(){m.remove()};
+  ok.onclick=async function(){
+    ok.disabled=true;$$('bnno').disabled=true;$$('bne').textContent='Please wait…';
+    try{var ref=S.doc(db,'bans',u.email.toLowerCase());
+      await withTO(u.banned?S.deleteDoc(ref):S.setDoc(ref,{at:S.serverTimestamp()}),15000);
+      u.banned=!u.banned;m.remove();admDraw();
+    }catch(e){console.error(e);$$('bne').textContent='Failed. Check your internet and try again.';ok.disabled=false;$$('bnno').disabled=false}
+  };
+}
+var admBusy=false;
+async function admLoad(){
+  if(admBusy)return;admBusy=true;
+  var r=$$('admr');r.classList.add('spin');r.disabled=true;
+  if(!admList.length){admMsg='Loading accounts…';admDraw()}
+  try{var acc={};(await withTO(S.getDocs(S.collection(db,'access')),15000)).forEach(function(d){acc[d.id]=d.data()});
+    var q=await withTO(S.getDocs(S.collection(db,'directory')),15000);
+    var bans={};(await withTO(S.getDocs(S.collection(db,'bans')),15000)).forEach(function(d){bans[d.id]=1});
+    var list=await withTO(Promise.all(q.docs.map(function(d){return loadUser(d,acc)})),30000);
+    list.forEach(function(x){x.banned=!x.admin&&!!bans[(x.email||'').toLowerCase()]});
+    admList=list.sort(function(a,b){return a.code-b.code});admMsg='';
+  }catch(e){console.error(e);admList=[];admMsg='Could not load the list. Check your internet and Firestore rules.<button type="button" data-retry>Try again</button>'}
+  admBusy=false;r.classList.remove('spin');r.disabled=false;admDraw();
+}
+window.tjAdmin=function(){
+  if(!isAdmin(auth&&auth.currentUser))return;
+  var el=$$('adm');
+  if(!el){el=document.createElement('div');el.id='adm';
+    el.innerHTML='<div class="aw"><div class="ah"><button type="button" id="admx">‹ Account</button><span class="only">'+LOCK+'Admin only</span></div>'
+    +'<div class="tt"><div><h2>Admin Console</h2><div class="me"></div></div><button type="button" id="admr" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6L20 9M20 4v5h-5"/></svg></button></div>'
+    +'<div class="box st"></div><label class="box sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="admq" type="search" placeholder="Search by email or UID" autocomplete="off"></label>'
+    +'<div class="box af"><button type="button" data-k="all"></button><button type="button" data-k="yes"></button><button type="button" data-k="no"></button></div>'
+    +'<div class="lh"><span>Accounts</span><span>Sorted by UID</span></div><div class="al"></div><div class="ft">'+LOCK+'Private data. Do not share screenshots.</div></div>';
+    document.body.appendChild(el);
+    $$('admq').oninput=function(){admQ=this.value.trim().toLowerCase();admDraw()};
+    el.onclick=function(ev){
+      var t=ev.target.closest('button');if(!t)return;
+      var d=t.dataset;
+      if(t.id=='admx')el.classList.remove('on');
+      else if(t.id=='admr'||'retry' in d)admLoad();
+      else if('clear' in d){admF='all';admQ='';$$('admq').value='';admDraw()}
+      else if(d.k){admF=t.closest('.lg')&&admF==d.k?'all':d.k;admDraw()}
+      else if(d.ban){var u=admList.filter(function(x){return(x.email||'').toLowerCase()===d.ban})[0];if(u)banAsk(u)}
+      else if(d.c){var em=t.querySelector('em');copyText(d.c,function(ok){em.textContent=ok?'Copied ✓':'Failed';setTimeout(function(){em.textContent='Copy'},1500)})}
+      else if(d.m){admOpen[d.m]=!admOpen[d.m];admDraw()}
+    };
+  }
+  el.querySelector('.me').textContent=auth.currentUser.email;
+  el.classList.add('on');el.scrollTop=0;$$('admq').value='';admQ='';admF='all';admOpen={};
+  admLoad();
+};
+
 var authSeen=false;
 /* returning user (signed in before on this device): never block the app behind the loading screen */
 var known=!!ls('tjsyncuid');
@@ -2269,7 +2896,8 @@ async function onUser(user){
   authSeen=true;
   if(!user){uid=null;ready=false;window.__acct=null;mode='in';showLogin();return}
   uid=user.uid;email=user.email||'';window.__guestAuth=false;
-  window.__acct={email:email,status:'Syncing…'};
+  window.__acct={email:email,status:'Syncing…',verified:user.emailVerified,admin:isAdmin(user),code:ls('tjcode_'+uid)};
+  register(user);gate(user);watchBan(user);
   if(!known)showLoading('Syncing your data…');else hideOverlay();
   var pull=pullAndMerge();
   var TO={};
@@ -2292,6 +2920,7 @@ window.tjOpenAuth=function(m){
   window.__guestAuth=true;mode=(m=='up')?'up':'in';showLogin();
 };
 function refreshAcct(){
+  if(window._sld)return;
   try{var el=document.querySelector('.sc.acc');if(el&&typeof window.acctCard=='function'){var d=document.createElement('div');d.innerHTML=window.acctCard();if(d.firstChild)el.parentNode.replaceChild(d.firstChild,el)}}catch(e){}
 }
 window.tjLogout=async function(){
@@ -2315,6 +2944,8 @@ async function delCloud(id){
   snap.forEach(function(d){refs.push(d.ref)});
   for(i=0;i<refs.length;i+=400){var b=S.writeBatch(db);refs.slice(i,i+400).forEach(function(r){b.delete(r)});await b.commit()}
   await S.deleteDoc(S.doc(db,'users',id,'meta','prefs'));
+  await S.deleteDoc(S.doc(db,'users',id,'meta','ping'));
+  await S.deleteDoc(S.doc(db,'directory',id));
 }
 async function delRun(needPw){
   if(dBusy)return;var u=auth&&auth.currentUser;if(!u)return;
