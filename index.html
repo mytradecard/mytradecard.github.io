@@ -2409,5 +2409,19 @@ function hook(){
 })();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}}</script>
-<script>try{var c=window.Capacitor;c&&c.Plugins&&c.Plugins.SplashScreen&&c.Plugins.SplashScreen.hide()}catch(e){}</script>
+<script>
+/* Hide the native app logo once the page is on screen (the page's own splash #tcs takes over) */
+(function(){
+  var done=false;
+  function hideAppSplash(){
+    if(done)return;done=true;
+    try{var P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;
+        if(P&&P.hide)P.hide({fadeOutDuration:300})}catch(e){}
+  }
+  function afterPaint(){requestAnimationFrame(function(){requestAnimationFrame(hideAppSplash)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',afterPaint);else afterPaint();
+  window.addEventListener('load',hideAppSplash);
+  setTimeout(hideAppSplash,6000); /* safety: never stay stuck */
+})();
+</script>
 </body></html>
