@@ -2779,7 +2779,21 @@ async function gate(user){
   if(isAdminMail(user.email)){lsDel('tjexp');hideLock();return}
   try{
     var tr=S.doc(db,'trials',user.uid),t=await S.getDoc(tr);
-    if(!t.exists()){await S.setDoc(tr,{at:S.serverTimestamp()});t=await S.getDoc(tr)}
+    /* one trial per email: trialMails/{email} survives account deletion */
+    var mr=S.doc(db,'trialMails',String(user.email||'').toLowerCase());
+    if(!t.exists()){
+      await S.runTransaction(db,async function(tx){
+        var mine=await tx.get(tr),m=await tx.get(mr);if(mine.exists())return;
+        var at=m.exists()?m.data().at:S.serverTimestamp();
+        if(!m.exists())tx.set(mr,{at:at});
+        tx.set(tr,{at:at});
+      });
+      t=await S.getDoc(tr);
+    }else{
+      /* older accounts: save their original start date under the email */
+      var first=t.data().at;
+      S.getDoc(mr).then(function(m){if(!m.exists()&&first)return S.setDoc(mr,{at:first})}).catch(function(e){console.error(e)});
+    }
     var a=await S.getDoc(S.doc(db,'access',user.uid));
     if(uid!==user.uid)return;
     myAcc=accState(t.data({serverTimestamps:'estimate'}).at.toMillis(),a.exists()?a.data({serverTimestamps:'estimate'}):null);
