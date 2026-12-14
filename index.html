@@ -1833,7 +1833,7 @@ function xpNote(){var a=(window.__acct||{}).acc,e=a&&a.end>1?a.end:0;if(!e){try{
 return '<div class="xpn"><span class="xpi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Access expired'+(d?' · '+d:'')+'</b><p>Buy a plan and enter your access code to use the app again.</p></div></div>'}
 function renderAcct(){window._acOpen=true;$('v5').innerHTML='<div class="hd"><div><div class="lab">My TradeCard</div><h1>Account</h1></div></div>'+xpNote()+acctCard()+'<button type="button" class="btn p xpgo" onclick="navTo(4)">Renew in Premium</button>'}
 function pulse(i){}
-function show(n,anim){if(xpOn()&&n!=4&&n!=5)n=4;curV=n;if(n!=4&&window.ntLeave)ntLeave();if(n!=0&&window.sbClose)sbClose(true);for(var i=0;i<6;i++){var s=$('v'+i);s.style.display=i==n?'block':'none';s.classList.remove('show');if(i==n){void s.offsetWidth;s.classList.add('show')}}
+function show(n,anim){if(xpOn()&&n!=4&&n!=5)n=4;if(window.bkMark)bkMark(n);if(n!=4)pmLeave();curV=n;if(n!=4&&window.ntLeave)ntLeave();if(n!=0&&window.sbClose)sbClose(true);for(var i=0;i<6;i++){var s=$('v'+i);s.style.display=i==n?'block':'none';s.classList.remove('show');if(i==n){void s.offsetWidth;s.classList.add('show')}}
 var tab=tabOf(n);navSet(tab);
 clearTimeout(subT);var sub=n==1||n==3;if(sub)subT=setTimeout(function(){document.body.classList.add('sub')},anim?240:0);else document.body.classList.remove('sub');
 $('bar1').style.display=n==1?'flex':'none';$('bar3').style.display=n==3?'flex':'none';
@@ -1845,7 +1845,8 @@ window.addEventListener('resize',re);window.addEventListener('orientationchange'
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(re);
 var nv=document.querySelector('nav');if(nv&&window.ResizeObserver){new ResizeObserver(re).observe(nv);[].forEach.call(nv.querySelectorAll('button'),function(b){new ResizeObserver(re).observe(b)})}
 setTimeout(re,0);setTimeout(re,400)})();
-function navTo(i){if(xpOn()&&i!=4&&i!=5)i=4;if(i==1&&window._np&&window._tg==1)return;
+function pmLeave(){if(window.pmReset)window.pmReset();if(window.planShow)window.planShow(false)}
+function navTo(i){if(xpOn()&&i!=4&&i!=5)i=4;if(i!=4)pmLeave();if(i==1&&window._np&&window._tg==1)return;
 if(!window._np&&i==curV&&!(i==1&&eid)){pulse(i);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}return}
 cancelAnimationFrame(window._nt);window._np=false;pulse(i);
 if(i==curV&&!(i==1&&eid)){navSet(tabOf(i));return}
@@ -3222,6 +3223,17 @@ function pmListen(kind){
   },function(e){console.error(e);pmErr='Could not load orders. Check your internet and the Firestore rules for orders.';pmPaint()});
 }
 window.pmBuy=function(p){pmView='buy';pmMenu=false;if(p)pmSel=p;pmRender()};
+/* leaving Premium clears the picked plan */
+window.pmReset=function(){pmSel='';pmMenu=false;window.tjPre='';
+  [].forEach.call(document.querySelectorAll('#v4 .pt.on'),function(x){x.classList.remove('on');x.setAttribute('aria-checked','false')});
+};
+/* one Back step inside Premium and account dialogs */
+window.pmBack=function(){
+  var d=document.getElementById('delx');if(d&&d.getClientRects().length){delClose();return true}
+  if(curV===4&&pmMenu){pmMenu=false;pmRender();return true}
+  if(curV===4&&pmView!=='buy'){pmView='buy';pmRender();return true}
+  return false;
+};
 window.pmEnter=function(){pmView='buy';pmMenu=false;pmRender()};
 function pmPend(){return pmAll.filter(function(o){return o.status==='pending'}).length}
 function pmHead(){
@@ -4146,4 +4158,44 @@ nav{gap:14px}
 @keyframes hmarch{to{background-position:12px 0}}
 @media(prefers-reduced-motion:reduce){#v4 .hlive,#v4 .hrf.spin svg,#v4 .hdt,#v4 .hch svg,#v4 .ostp i,#v4 .ostp i:before,#v4 .ostp i:after,#v4 .ostp i b,#v4 .oln:after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* phone Back button / swipe gesture: close what is open, then go to the previous screen */
+(function(){
+  var stack=[],going=false,depth=0;
+  function vis(id){var e=document.getElementById(id);return !!(e&&e.getClientRects().length)}
+  function xsOn(){var e=document.getElementById('xs');return !!(e&&e.classList.contains('on'))}
+  window.bkMark=function(n){
+    if(going||n===curV||curV==null)return;
+    if(stack[stack.length-1]===n)stack.pop();
+    else if(curV!==1){stack.push(curV);if(stack.length>20)stack.shift()}
+  };
+  function step(){
+    if(vis('lk'))return false;
+    if(vis('xmod')){xModX();return true}
+    if(vis('xmenu')){pkMenuX();return true}
+    if(xsOn()){pkClose();return true}
+    if(vis('fs')){eqClose();return true}
+    if(vis('adm')){var x=document.getElementById('admx');if(x){x.click();return true}}
+    if(window.pmBack&&pmBack())return true;
+    if(curV===0&&window.SB_OPEN){sbClose();return true}
+    var to=stack.pop();
+    if(to==null){if(curV===0||xpOn())return false;to=0}
+    if(curV===1)resetForm();
+    going=true;try{show(to)}finally{going=false}
+    return true;
+  }
+  var App=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(App&&App.addListener){App.addListener('backButton',function(){if(!step())App.exitApp()});return}
+  /* browser / installed web app: keep one history entry for every step we can go back */
+  function need(){var n=stack.length||(curV?1:0);if(xsOn()||vis('fs')||vis('xmod')||vis('adm')||vis('delx'))n++;if(curV===4||window.SB_OPEN)n++;return n}
+  function arm(){var n=need();while(depth<n){history.pushState({tj:++depth},'')}}
+  depth=(history.state&&history.state.tj)||0;
+  document.addEventListener('click',function(){setTimeout(arm,350)},true);
+  window.addEventListener('popstate',function(e){
+    depth=(e.state&&e.state.tj)||0;
+    if(step()){if(!depth&&need())arm()}
+    else if(!depth)history.back();
+  });
+})();
+</script>
 </body></html>
