@@ -1295,8 +1295,8 @@ nav button{-webkit-tap-highlight-color:transparent}
 .acc.open .acb{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .36s cubic-bezier(.25,.8,.25,1)}
 /* lighter nav: no live blur, soft shadows, quick slide, no ripple */
 nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--card) 96%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-nav .ind{--is:1!important;box-shadow:none;transition:transform .42s cubic-bezier(.32,.72,0,1)}
-nav button.on{transition:color .22s ease .1s}
+nav .ind{--is:1!important;box-shadow:none;transition:transform .08s ease-out}
+nav button.on{transition:none}
 nav button::after{display:none}
 @media(prefers-reduced-motion:reduce){nav .ind,.acb,.acc.open .acb,.actg svg{transition:none}}
 
@@ -1558,8 +1558,7 @@ html:has(#lk),html:has(#lk) body{overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.ntb{animation:none}}
 </style>
 <style>
-/* no running light / glitter on the access-code screen */
-#lk .lkart .l,#lk .lkart .s{display:none!important}
+/* code screen: card art stays animated */
 #lk.lk2 .pass::before,#lk.lk2 .pass::after,#lk.lk2 #lkgo::before,#lk.lk2 #lkgo::after{animation:none!important;display:none!important}
 #lk.lk2 #lkget::after{display:none!important}#lk.lk2 #lkget,#lk.lk2 #lkget span,#lk.lk2 #lkget svg{animation:none!important}
 /* code screen: brighter text */
@@ -3041,7 +3040,7 @@ function showLock(hard){
   var bk=e.querySelector('.lkback');if(bk)bk.onclick=hideLock;
   [].forEach.call(e.querySelectorAll('.lkt'),function(t){t.onclick=function(){
     lkSel=lkSel===t.dataset.p?'':t.dataset.p;[].forEach.call(e.querySelectorAll('.lkt'),function(x){x.classList.toggle('on',x.dataset.p===lkSel);x.setAttribute('aria-checked',x.dataset.p===lkSel)});
-    $$('lksel').textContent=lkSel?TJ_TIER[lkSel]+' · '+LK_PN[lkSel]:'';lkCheck(false);
+    $$('lksel').textContent=lkSel?TJ_TIER[lkSel]+' · '+LK_PN[lkSel]:'';lkSeal();lkCheck(false);
   }});
   var inp=$$('lkc');
   inp.oninput=function(){inp.value=inp.value.toUpperCase().replace(/\s+/g,'');lkCheck(false)};
@@ -3077,7 +3076,7 @@ function lkArt(t){
 /* the card seal shows the medal of the running plan; key while on trial, lock when expired */
 function lkSeal(){
   var s=$$('lkseal'),e=$$('lk');if(!s||!e)return;
-  var hard=!!e.dataset.hard,t=hard?'':tjCur({acc:myAcc}),n=$$('lktier'),key=t?'tier:'+t:hard?'lock':'key';
+  var hard=!!e.dataset.hard,t=lkSel||(hard?'':tjCur({acc:myAcc})),n=$$('lktier'),key=t?'tier:'+t:hard?'lock':'key';
   if(s.dataset.k===key)return;s.dataset.k=key;
   s.className='seal '+(t?'tier t'+t:hard?'lock':'key');
   s.innerHTML=t?tjSpin(t):lkI(hard?LK_LOCK:LK_KEY);s.parentNode.className='ph'+(t?' t'+t:'');var pc=s.closest('.pass');if(pc){pc.dataset.t=t;var art=pc.querySelector('.lkart');if(art)art.remove();if(t)pc.insertAdjacentHTML('afterbegin',lkArt(t))}
@@ -4170,7 +4169,8 @@ nav{gap:14px}
     else if(curV!==1){stack.push(curV);if(stack.length>20)stack.shift()}
   };
   function step(){
-    if(vis('lk'))return false;
+    var lk=document.getElementById('lk');
+    if(lk){if(lk.classList.contains('hard')||lk.classList.contains('ban'))return false;hideLock();return true}
     if(vis('xmod')){xModX();return true}
     if(vis('xmenu')){pkMenuX();return true}
     if(xsOn()){pkClose();return true}
@@ -4184,10 +4184,11 @@ nav{gap:14px}
     going=true;try{show(to)}finally{going=false}
     return true;
   }
+  window.tjBack=step;
   var App=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
   if(App&&App.addListener){App.addListener('backButton',function(){if(!step())App.exitApp()});return}
   /* browser / installed web app: keep one history entry for every step we can go back */
-  function need(){var n=stack.length||(curV?1:0);if(xsOn()||vis('fs')||vis('xmod')||vis('adm')||vis('delx'))n++;if(curV===4||window.SB_OPEN)n++;return n}
+  function need(){var n=stack.length||(curV?1:0);if(vis('lk')||xsOn()||vis('fs')||vis('xmod')||vis('adm')||vis('delx'))n++;if(curV===4||window.SB_OPEN)n++;return n}
   function arm(){var n=need();while(depth<n){history.pushState({tj:++depth},'')}}
   depth=(history.state&&history.state.tj)||0;
   document.addEventListener('click',function(){setTimeout(arm,350)},true);
